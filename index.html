@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#2a1b2a">
+<meta name="theme-color" content="#0b0b0d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Routine</title>
 <meta name="robots" content="noindex">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#16111a;--bg2:#2a1b2a;--hd:#2a1b2a;--nav:rgba(14,10,16,.92);--pat:none;--card:rgba(34,26,38,.9);--card2:#2c2231;--line:#3b2e41;--ink:#f7eef3;--mute:#bfaeb9;--pink:#ff8fb8;--rose:#f4c6d7;--deep:#0e0a10;--warn:#ffd36e}
+:root{color-scheme:dark;--bg:#0b0b0d;--bg2:#121214;--hd:#161619;--nav:rgba(8,8,10,.95);--pat:none;--card:rgba(24,24,28,.94);--card2:#2c2231;--line:#3b2e41;--ink:#f7eef3;--mute:#bfaeb9;--pink:#ff8fb8;--rose:#f4c6d7;--deep:#0e0a10;--warn:#ffd36e}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -74,6 +74,7 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 .cd.fut{opacity:.4}
 .row label.lbtn,.lbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;margin:0}
 .seg button:disabled{opacity:.5}
+.look[hidden]{display:none}
 .look{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:800;color:var(--rose)}
 .look i,.sw{width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px var(--line);flex:none}
 </style>
@@ -216,7 +217,7 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 <div class="row"><span class="lb">Wash schedule</span><div class="seg" id="s-wash"><button data-v="eod">Every other day</button><button data-v="daily">Every day</button></div><p class="note">Every other day: wash Mon, Wed, Sat with dry shampoo in between. Treatment stays Mon, Wed, Sat either way.</p></div>
 <div class="row"><span class="lb">Shave and scrub nights</span><div class="seg days" id="s-shave"></div><p class="note">Pick 2 or 3. Peach Slices goes on the other nights.</p></div>
 <div class="row"><span class="lb">Work days</span><div class="seg days" id="s-work"></div></div>
-<div class="row"><span class="lb">Background</span><div class="seg" id="s-bg"><button data-v="themes">Daily themes</button><button data-v="photos">My pictures</button></div>
+<div class="row"><span class="lb">Background</span><div class="seg" id="s-bg"><button data-v="themes">Plain black</button><button data-v="photos">My pictures</button></div>
 <label class="addb" for="bgfile">Add pictures</label><input class="vh" type="file" id="bgfile" accept="image/*" multiple>
 <div class="thumbs" id="thumbs"></div>
 <p class="note" id="bgnote">Save pictures you like to your phone, then add them here. They rotate one per day, and the colors match each picture.</p></div>
@@ -304,23 +305,7 @@ const isShave=w=>S.set.shave.includes(w);
 const isWork=w=>S.set.work.includes(w);
 
 
-const svgUrl=s=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" '+s+'</svg>')+'")';
-const T=[
- {n:'Moon and clouds',bg:'#131420',bg2:'#262840',hd:'#2c2e4a',card:'rgba(34,35,54,.9)',card2:'#30324a',line:'#43456a',ink:'#f1f0fa',mute:'#b4b3cc',pink:'#c8c3ff',rose:'#e6e2f5',warn:'#ffe08a',deep:'#0f1020',nav:'rgba(15,16,32,.93)',
-  pat:svgUrl('width="96" height="96"><path d="M34 16a12 12 0 1 0 10 19 10 10 0 1 1-10-19z" fill="#e6e2f5" opacity=".16"/><path d="M58 70a8 8 0 0 1 15-3 6 6 0 0 1 3 11H58a5 5 0 0 1 0-8z" fill="#ffffff" opacity=".07"/><circle cx="80" cy="20" r="1.4" fill="#fff" opacity=".4"/><circle cx="14" cy="76" r="1.2" fill="#fff" opacity=".35"/>')},
- {n:'Midnight ribbon',bg:'#16111a',bg2:'#2a1b2a',hd:'#2a1b2a',card:'rgba(34,26,38,.9)',card2:'#2c2231',line:'#3b2e41',ink:'#f7eef3',mute:'#bfaeb9',pink:'#ff8fb8',rose:'#f4c6d7',warn:'#ffd36e',deep:'#0e0a10',nav:'rgba(14,10,16,.93)',
-  pat:svgUrl('width="64" height="64"><g fill="#ff8fb8" opacity=".16" transform="translate(32 32)"><path d="M0 0C-6-9-15-9-15-2s9 6 15 2zM0 0c6-9 15-9 15-2s-9 6-15 2z"/><path d="M-1 1l-5 10 4-1 2 3zM1 1l5 10-4-1-2 3z"/><circle r="2.6"/></g>')},
- {n:'Black lace',bg:'#0b0b0d',bg2:'#1c1a1f',hd:'#1f1d22',card:'rgba(24,23,27,.92)',card2:'#26242a',line:'#3a373f',ink:'#f5f3f5',mute:'#b2adb5',pink:'#ff4d7a',rose:'#ffd1dc',warn:'#ffd36e',deep:'#0b0b0d',nav:'rgba(8,8,10,.94)',
-  pat:svgUrl('width="40" height="40"><g fill="none" stroke="#ffffff" stroke-opacity=".11"><circle cx="20" cy="20" r="8"/><circle cx="20" cy="20" r="3"/><circle cx="0" cy="0" r="8"/><circle cx="40" cy="0" r="8"/><circle cx="0" cy="40" r="8"/><circle cx="40" cy="40" r="8"/></g>')},
- {n:'Lilac hearts',bg:'#1a1226',bg2:'#33204d',hd:'#3a2457',card:'rgba(39,27,56,.9)',card2:'#3a2852',line:'#503a6d',ink:'#f6effd',mute:'#c3b3d6',pink:'#c9a2ff',rose:'#ead9ff',warn:'#ffd36e',deep:'#160d22',nav:'rgba(22,13,34,.93)',
-  pat:svgUrl('width="48" height="48"><path d="M24 33l-8-8a4.5 4.5 0 0 1 8-5.6 4.5 4.5 0 0 1 8 5.6z" fill="#c9a2ff" opacity=".17"/><path d="M4 8l-3-3a1.7 1.7 0 0 1 3-2 1.7 1.7 0 0 1 3 2z" fill="#ffffff" opacity=".12"/>')},
- {n:'Strawberry milk',light:1,bg:'#ffe3ec',bg2:'#fff4f8',hd:'#ffd0df',card:'rgba(255,255,255,.9)',card2:'#ffffff',line:'#f4bccf',ink:'#3a1f2b',mute:'#8a6474',pink:'#e8457f',rose:'#b8365f',warn:'#b86b00',deep:'#ffffff',nav:'rgba(255,246,249,.95)',
-  pat:svgUrl('width="40" height="40"><rect width="20" height="20" fill="#ff9cbf" opacity=".16"/><rect x="20" y="20" width="20" height="20" fill="#ff9cbf" opacity=".16"/><rect x="20" width="20" height="20" fill="#ff9cbf" opacity=".06"/><rect y="20" width="20" height="20" fill="#ff9cbf" opacity=".06"/>')},
- {n:'Starry night',bg:'#0a0f1f',bg2:'#17213d',hd:'#1b2747',card:'rgba(20,28,52,.9)',card2:'#1f2a4a',line:'#2f3d66',ink:'#eef3ff',mute:'#a9b5d3',pink:'#9fd8ff',rose:'#ffc6dd',warn:'#ffd36e',deep:'#0a0f1f',nav:'rgba(8,12,26,.94)',
-  pat:svgUrl('width="110" height="110"><path d="M24 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffffff" opacity=".45"/><path d="M80 66l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3z" fill="#ffc6dd" opacity=".5"/><circle cx="70" cy="22" r="1.3" fill="#fff" opacity=".5"/><circle cx="30" cy="88" r="1" fill="#fff" opacity=".4"/><circle cx="98" cy="100" r="1.2" fill="#9fd8ff" opacity=".5"/>')},
- {n:'Cherry',bg:'#1e0910',bg2:'#3d0f1c',hd:'#4a1222',card:'rgba(45,16,25,.9)',card2:'#4a1a28',line:'#632636',ink:'#fff0f3',mute:'#d8aab5',pink:'#ff5c6c',rose:'#ffc2cb',warn:'#ffd36e',deep:'#1e0910',nav:'rgba(24,7,12,.94)',
-  pat:svgUrl('width="60" height="60"><g transform="translate(22 14)"><path d="M8 0C6 6 2 10 0 15M8 0c1 6 4 10 6 15" stroke="#7fae5a" stroke-width="1.5" fill="none" opacity=".4"/><circle cx="0" cy="18" r="4.6" fill="#ff5c6c" opacity=".3"/><circle cx="14" cy="18" r="4.6" fill="#ff5c6c" opacity=".3"/></g>')}
-];
+const PLAIN={n:'Plain black',bg:'#0b0b0d',bg2:'#121214',hd:'#161619',card:'rgba(24,24,28,.94)',card2:'#232327',line:'#35353b',ink:'#f5f3f5',mute:'#a9a6ad',pink:'#ff8fb8',rose:'#f4c6d7',warn:'#ffd36e',deep:'#0b0b0d',nav:'rgba(8,8,10,.95)',pat:'none'};
 const VK=['bg','bg2','hd','card','card2','line','ink','mute','pink','rose','warn','deep','nav','pat'];
 let BG=[],IDB=null;
 const idbOpen=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('routine-bg',1);r.onupgradeneeded=()=>r.result.createObjectStore('pics',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
@@ -336,7 +321,7 @@ const usePics=()=>S.set.bg==='photos'&&BG.length>0;
 const picIdx=d=>Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)%BG.length;
 function themeFor(d){
  if(usePics()){const i=picIdx(d),b=BG[i];return {...b.pal,n:'picture '+(i+1)+' of '+BG.length,pat:'linear-gradient(180deg,'+b.pal.ov1+','+b.pal.ov2+'),url("'+bgUrl(b)+'") center/cover no-repeat'}}
- return T[d.getDay()];
+ return PLAIN;
 }
 const hsl=(h,s,l,a)=>'hsl('+Math.round(h)+' '+Math.round(s*100)+'% '+Math.round(l*100)+'%'+(a!=null?' / '+a:'')+')';
 function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]}
@@ -379,7 +364,7 @@ function applyTheme(d){
  const w=d.getDay(),t=themeFor(d),r=document.documentElement.style;
  VK.forEach(k=>r.setProperty('--'+k,t[k]));
  r.colorScheme=t.light?'light':'dark';
- $('look').textContent=DN[w]+'\u2019s look: '+t.n;
+ document.querySelector('.look').hidden=!usePics();$('look').textContent=DN[w]+'\u2019s '+t.n;
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.bg2;
 }
 
