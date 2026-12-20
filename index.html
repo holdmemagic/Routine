@@ -40,8 +40,7 @@ main{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))
 <style>
 header{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--hd),transparent);padding:calc(18px + env(safe-area-inset-top)) 16px 20px}
 .hin{max-width:640px;margin:0 auto;position:relative}
-.bow{position:absolute;right:0;top:-6px;width:84px;opacity:.95}
-header h1{font-size:clamp(30px,8vw,40px);font-weight:900;max-width:72%}
+header h1{font-size:clamp(30px,8vw,40px);font-weight:900}
 .hsub{margin:4px 0 0;font-size:14px;color:var(--ink);opacity:.85;font-weight:700}
 .day{margin-top:16px;padding:14px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 18px #0003}
 .day[hidden]{display:none}
@@ -61,7 +60,6 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 </style>
 <header>
 <div class="hin">
-<svg class="bow" viewBox="0 0 120 90" aria-hidden="true"><path d="M60 42C40 10 8 8 10 34c2 22 30 22 50 8z" fill="var(--pink)"/><path d="M60 42c20-32 52-34 50-8-2 22-30 22-50 8z" fill="var(--pink)"/><path d="M60 42C44 20 22 18 22 32c0 12 20 14 38 10z" fill="var(--rose)" opacity=".55"/><path d="M60 42c16-22 38-24 38-10 0 12-20 14-38 10z" fill="var(--rose)" opacity=".55"/><path d="M54 46l-14 40 12-6 8 8 4-42z" fill="var(--rose)"/><path d="M66 46l12 40-12-5-6 7-2-42z" fill="var(--rose)"/><ellipse cx="60" cy="43" rx="10" ry="9" fill="var(--pink)"/><ellipse cx="57" cy="40" rx="3" ry="2" fill="#fff" opacity=".6"/></svg>
 <h1 id="ttl">Today</h1>
 <p class="hsub" id="hsub"></p>
 <div class="day" id="day">
@@ -150,8 +148,8 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 .wd .sw{width:12px;height:12px}
 .wd .dn{flex:none;width:46px;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px;color:var(--rose)}
 .wd .dc{display:flex;flex-wrap:wrap;gap:5px}
-.set{margin-top:26px}
-.set h2{font-size:22px;margin-bottom:10px}
+.set{margin-top:20px}
+.set h2{display:none}
 .row{margin-top:16px}
 .row label,.row .lb{display:block;font-weight:800;margin-bottom:8px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
@@ -169,18 +167,6 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 </style>
 <section class="view" id="v-week">
 <div class="wk" id="wk"></div>
-<div class="set card" id="settings">
-<h2>Settings</h2>
-<p class="note">Everything is saved on this phone. Deleting the app icon or clearing Safari website data erases it.</p>
-<div class="row"><span class="lb">Wash schedule</span><div class="seg" id="s-wash"><button data-v="eod">Every other day</button><button data-v="daily">Every day</button></div><p class="note">Every other day: wash Mon, Wed, Sat with dry shampoo in between. Treatment stays Mon, Wed, Sat either way.</p></div>
-<div class="row"><span class="lb">Shave and scrub nights</span><div class="seg days" id="s-shave"></div><p class="note">Pick 2 or 3. Peach Slices goes on the other nights.</p></div>
-<div class="row"><span class="lb">Work days</span><div class="seg days" id="s-work"></div></div>
-<div class="row"><span class="lb">Background</span><div class="seg" id="s-bg"><button data-v="themes">Daily themes</button><button data-v="photos">My pictures</button></div>
-<label class="addb" for="bgfile">Add pictures</label><input class="vh" type="file" id="bgfile" accept="image/*" multiple>
-<div class="thumbs" id="thumbs"></div>
-<p class="note" id="bgnote">Save pictures you like to your phone, then add them here. They rotate one per day, and the colors match each picture.</p></div>
-<button class="ghost" id="clr">Clear today's checkmarks</button>
-</div>
 </section>
 
 <style>
@@ -199,6 +185,21 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 .pr .seg button.low.on{background:var(--warn);border-color:var(--warn)}
 .pr .seg button.out.on{background:#ff6b6b;border-color:#ff6b6b}
 </style>
+<section class="view" id="v-set">
+<div class="set card" id="settings">
+<h2>Settings</h2>
+<p class="note">Everything is saved on this phone. Deleting the app icon or clearing Safari website data erases it.</p>
+<div class="row"><span class="lb">Wash schedule</span><div class="seg" id="s-wash"><button data-v="eod">Every other day</button><button data-v="daily">Every day</button></div><p class="note">Every other day: wash Mon, Wed, Sat with dry shampoo in between. Treatment stays Mon, Wed, Sat either way.</p></div>
+<div class="row"><span class="lb">Shave and scrub nights</span><div class="seg days" id="s-shave"></div><p class="note">Pick 2 or 3. Peach Slices goes on the other nights.</p></div>
+<div class="row"><span class="lb">Work days</span><div class="seg days" id="s-work"></div></div>
+<div class="row"><span class="lb">Background</span><div class="seg" id="s-bg"><button data-v="themes">Daily themes</button><button data-v="photos">My pictures</button></div>
+<label class="addb" for="bgfile">Add pictures</label><input class="vh" type="file" id="bgfile" accept="image/*" multiple>
+<div class="thumbs" id="thumbs"></div>
+<p class="note" id="bgnote">Save pictures you like to your phone, then add them here. They rotate one per day, and the colors match each picture.</p></div>
+<button class="ghost" id="clr">Clear today's checkmarks</button>
+</div>
+</section>
+
 <section class="view" id="v-prod">
 <div class="reo card"><h2>Reorder list</h2><div id="reo"></div><button class="copy" id="copy">Copy list</button><span class="note" id="copied"></span></div>
 <div id="prods"></div>
@@ -228,7 +229,7 @@ details li{margin:5px 0}
 <li><b>No face cleanser.</b> The eos body wash and shave cream are scented, and your face, neck and bikini line react to fragrance. Keep both off those areas and use a gentle fragrance-free cleanser (like CeraVe Hydrating) on your face.</li>
 <li><b>Lots of heat.</b> Blow-drying at night plus a blow-dry and flat iron every morning adds up. Use heat protectant every time, keep the iron around 300–350°F, and on dry-shampoo mornings only blow-dry the dented spots.</li>
 <li><b>Work days.</b> Bangs over one eye aren't safe around box cutters and ladders. Clip them to the side during your shift.</li>
-<li><b>If dry-shampoo days look bad</b> after a sweaty shift, switch to "Every day" in Week → Settings.</li>
+<li><b>If dry-shampoo days look bad</b> after a sweaty shift, switch to "Every day" in Settings.</li>
 </ol>
 </div>
 <input class="srch" id="q" type="search" placeholder="Search problems, like flat or bumps" aria-label="Search problems">
@@ -239,8 +240,8 @@ details li{margin:5px 0}
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right));z-index:5}
-nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-nav button{min-height:52px;border:0;background:none;border-radius:14px;font-weight:800;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+nav button{min-height:52px;border:0;background:none;border-radius:14px;font-weight:800;font-size:13px;padding:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--pink);background:color-mix(in srgb,var(--pink) 14%,transparent)}
 </style>
@@ -249,6 +250,7 @@ nav button.on{color:var(--pink);background:color-mix(in srgb,var(--pink) 14%,tra
 <button data-t="week"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Week</button>
 <button data-t="prod"><svg viewBox="0 0 24 24"><path d="M9 3h6v4H9z"/><path d="M8 7h8l1 4v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9z"/></svg>Products</button>
 <button data-t="fix"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3 2.4c-.6.2-.5.8-.5 1.6M12 17h.01"/></svg>Fix</button>
+<button data-t="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
 </div></nav>
 
 <script>
@@ -446,7 +448,7 @@ function renderToday(){
  const all=[...flat(m),...flat(n)],done=all.filter(x=>c[x.id]).length;
  $('pbar').style.width=(all.length?done/all.length*100:0)+'%';
  $('ptxt').textContent=done+' of '+all.length+' steps done';
- $('worknote').innerHTML=S.set.work.length?'':'Set your work days in <button class="setlink" id="gowork">Week → Settings</button> to add the work-day steps.';
+ $('worknote').innerHTML=S.set.work.length?'':'Set your work days in <button class="setlink" id="gowork">Settings</button> to add the work-day steps.';
 }
 
 function renderWeek(){
@@ -547,11 +549,11 @@ function tab(t){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='v-'+t));
  const today=t==='today';
  $('day').hidden=!today;
- $('ttl').textContent={today:greet(),week:'This week',prod:'Products',fix:'Fix it'}[t];
+ $('ttl').textContent={today:greet(),week:'This week',prod:'Products',fix:'Fix it',set:'Settings'}[t];
  const nd=new Date();$('hsub').textContent=DN[nd.getDay()]+', '+MO[nd.getMonth()]+' '+nd.getDate()+' \u00b7 Poway';
  $('live').hidden=!showLive();
  if(!today)applyTheme(dayAt(0));
- if(t==='week')renderWeek();if(t==='prod')renderProd();if(t==='fix')renderFix();if(today)renderToday();
+ if(t==='week'||t==='set')renderWeek();if(t==='prod')renderProd();if(t==='fix')renderFix();if(today)renderToday();
  window.scrollTo(0,0);
 }
 
@@ -560,7 +562,7 @@ function bind(){
  $('prev').onclick=()=>{off--;renderToday()};
  $('next').onclick=()=>{off++;renderToday()};
  $('v-today').addEventListener('click',e=>{
-  if(e.target.id==='gowork'){tab('week');$('settings').scrollIntoView();return}
+  if(e.target.id==='gowork'){tab('set');return}
   const sh=e.target.closest('.sh');if(sh){const sc=sh.parentElement,k=dkey(dayAt(off))+sc.dataset.s;COL[k]=sc.classList.contains('closed');renderToday();return}
   if(e.target.closest('#rfb,#gob')){loadLive(true);return}
   const b=e.target.closest('.step');if(!b)return;
@@ -674,7 +676,7 @@ async function loadLive(force){
 function mut(fn){fn();save()}
 function refresh(){
  const t=S.tab;
- if(t==='today'){$('ttl').textContent=greet();renderToday()}else{applyTheme(dayAt(0));if(t==='week')renderWeek();if(t==='prod')renderProd()}
+ if(t==='today'){$('ttl').textContent=greet();renderToday()}else{applyTheme(dayAt(0));if(t==='week'||t==='set')renderWeek();if(t==='prod')renderProd()}
  const nd=new Date();$('hsub').textContent=DN[nd.getDay()]+', '+MO[nd.getMonth()]+' '+nd.getDate()+' \u00b7 Poway';
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;refresh();loadLive(false)});
