@@ -57,8 +57,12 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 .prow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px}
 .ptxt{font-size:13px;color:var(--mute)}
 .streak{font-size:13px;font-weight:800;color:var(--pink)}
-.tm{display:inline-flex;align-items:center;margin-top:8px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:13px;font-weight:800;color:var(--rose)}
-.tm.run{background:var(--pink);color:var(--deep);border-color:var(--pink)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pills:empty{display:none}
+.how{display:block;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--card2);font-size:14px;font-weight:600;color:var(--ink)}
+.how>span{display:flex;gap:8px;margin:6px 0}
+.how b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--pink);color:var(--deep);font-size:12px;display:grid;place-items:center;margin-top:1px}
+.tm,.hw{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:13px;font-weight:800;color:var(--rose)}
+.tm.run,.hw.run{background:var(--pink);color:var(--deep);border-color:var(--pink)}
 .cal{margin-top:20px}
 .calh{display:flex;align-items:center;gap:10px}
 .calh h2{font-size:20px;flex:1;text-align:center}
@@ -102,6 +106,7 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 .addst{width:100%;min-height:44px;border-radius:14px;border:1px dashed var(--line);background:none;color:var(--rose);font-weight:800}
 .ef{background:var(--card);border:1px solid var(--pink);border-radius:16px;padding:4px 12px 12px;margin-bottom:8px}
 .ef label{display:block;font-weight:800;font-size:14px;margin-top:10px}
+.ef textarea{display:block;width:100%;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;padding:10px 12px;resize:vertical}
 .ef input,.ef select{display:block;width:100%;min-height:46px;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:16px Nunito,system-ui,sans-serif;padding:0 12px}
 .ef .seg{margin-top:12px}.ef .seg button[type=submit]{background:var(--pink);color:var(--deep);border-color:var(--pink)}
 .row label.lbtn,.lbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;margin:0}
@@ -458,7 +463,7 @@ const CAT=[
  c('m-masc','m','Face','always','Lash \u2019N Roll mascara','Let it dry before blinking hard.'),
  c('m-bag','m','Work bag','work','Pack your touch-up kit','Travel dry shampoo, small clay tin, bobby pins, comb.'),
  c('n-mk','n','Before the shower','always','Take off makeup','Garnier micellar water on a Cliganic cloth.'),
- c('n-detox','n','Hair','d6','Detox Water on the scalp','First, before shampoo. Follow the label.'),
+ c('n-detox','n','Hair','d6','Detox Water on the scalp','On damp hair, before shampoo.'),
  c('n-sh','n','Hair','wash','Shampoo, one lather','Purple brush in gentle circles for 30–60 s. Rinse.',60),
  c('n-tr','n','Hair','treat','Miracle In-Shower Treatment','Massage a small amount into your scalp until creamy. Rinse well.'),
  c('n-co','n','Hair','wash','Conditioner on mid-lengths and ends','Rinse, then clip your hair up while you wash your body.'),
@@ -475,6 +480,47 @@ const CAT=[
  c('n-ser','n','After the shower','wash','Scalp serum','Roll onto your scalp and hairline. Leave it in. Wash your hands.'),
  c('n-bd','n','After the shower','wash','Blow-dry 100% before bed','Roots lifted. Never sleep on damp hair.')
 ];
+const HOWTO={
+ 'm-mist':['Hold the mister about 8 in from your head.','Spray the roots and any flat or dented spots until just damp, not wet.','Scrunch the roots with your fingers.'],
+ 'm-prot':['Mist the lengths and bangs from about 6 in away.','Comb it through with your fingers so it coats evenly.'],
+ 'm-dry':['Use medium heat and flip your head forward.','Lift the crown at the roots with your fingers while you dry.','Push the bangs toward the side they sweep to.','Finish with a few seconds of cool air.'],
+ 'm-ds':['Shake the can well.','Lift sections at the crown and along your part.','Spray the roots in short bursts from 6–8 in away.'],
+ 'm-ds2':['Leave it alone for 30–60 seconds so it soaks up oil.','Rub it in with your fingertips like you\u2019re shampooing.','Shake your hair out so no powder sits on top.'],
+ 'm-mist2':['Find the spots that got flattened or bent overnight.','Mist only those spots until just damp.','Leave the rest dry so it keeps its shape.'],
+ 'm-prot2':['Mist the damp spots, lengths and bangs from about 6 in away.','Comb it through with your fingers.'],
+ 'm-dry2':['Use medium heat with the nozzle on.','Dry only the damp spots, pointing the air down the hair.','Lift the crown with your fingers for a few seconds.'],
+ 'm-iron':['Only iron fully dry hair, with heat protectant already in.','Set the iron to about 300–350°F.','Take 1 in sections and glide down once without stopping.','Run the bangs through at a diagonal so they fall across one eye with pointed tips.','On the crown and back layers, flick your wrist outward at the ends.','Unplug the iron when you\u2019re done.'],
+ 'm-cool':['Keep your hands out of your hair for about a minute.','Hair sets as it cools, and that\u2019s what makes the shape last.'],
+ 'm-tex':['Lift sections at the crown.','Mist the roots lightly from about 10 in away.','Scrunch the roots with your fingers for lift.'],
+ 'm-clay':['Scoop a pea-sized amount.','Rub it between your fingertips until it\u2019s warm and almost invisible.','Pinch and twist the tips of the bangs and crown layers into separate pieces.','Keep it off your scalp and roots.'],
+ 'm-clip':['Sweep the bangs to their side.','Snap one or two clips just above your temple on that side.'],
+ 'm-clipw':['Sweep the bangs fully off your face.','Pin them at the side with a clip or two bobby pins.','Unclip and shake them back into place after your shift.'],
+ 'm-face':['Splash with lukewarm water, or massage in a gentle cleanser for about 30 seconds.','Rinse well.','Pat dry with a fresh Cliganic cloth. Don\u2019t rub.'],
+ 'm-cera':['Use about two pumps.','Smooth it over your face and neck while your skin is still slightly damp.','Give it a minute to sink in.'],
+ 'm-spf':['Use about two finger-lengths for your face and neck.','Put it on as the last skincare step, before makeup.','Let it set for a minute or two.','Reapply if you\u2019re outside for a couple of hours.'],
+ 'm-corr':['Dot a tiny amount on the dark areas under your eyes.','Tap it in with your ring finger until it blends.'],
+ 'm-conc':['Dot it over the corrector and on any spots.','Tap to blend with a fingertip, keeping the layer thin.'],
+ 'm-masc':['Wipe extra product off the wand tip.','Wiggle the wand at the lash roots, then sweep up.','Let it dry before blinking hard or adding a second coat.'],
+ 'm-bag':['Travel dry shampoo or texture spray.','Small tin of clay.','Bobby pins or a clip.','Small comb.'],
+ 'n-mk':['Soak a Cliganic cloth with micellar water.','Hold it over your eyes for a few seconds to loosen the mascara.','Wipe gently outward until the cloth comes away clean.'],
+ 'n-detox':['Get your hair damp, before any shampoo.','Use the pointed tip to part your hair and squeeze the detox water straight onto your scalp, row by row.','Massage gently with your fingertips, spending longer on oily or flaky spots.','Rinse well with warm water.','Go on to shampoo.'],
+ 'n-sh':['Soak your hair and scalp.','Work a coin-sized amount into a lather on your scalp.','Brush your scalp in small gentle circles for 30–60 seconds.','Rinse until the water runs clear.'],
+ 'n-tr':['After rinsing out the shampoo, squeeze a small amount onto your wet scalp and hair.','Massage gently until it turns creamy.','Rinse it out with water.'],
+ 'n-co':['Squeeze the extra water out of your hair.','Smooth conditioner through the mid-lengths and ends.','Leave it for a minute, then rinse well.','Clip your hair up while you wash your body.'],
+ 'n-cap':['Clip your hair up high or put on a shower cap.','Keep your head out of the spray.'],
+ 'n-rinse':['Rinse your scalp with lukewarm water only, no shampoo.','Put a little conditioner on the ends and rinse.','Blow-dry fully afterward.'],
+ 'n-body':['Put a little body wash on the wet silicone scrubber.','Lather from your neck down to your toes.','Keep it off your face and rinse well.'],
+ 'n-scrub':['Scoop a small handful onto wet skin.','Massage in gentle circles over your arms, legs, chest and stomach.','Skip your face, neck and any irritated skin.','Rinse completely.'],
+ 'n-shave':['Spread a thin layer of shave cream on wet skin.','Shave with light pressure in short strokes.','Rinse the blade every 2–3 strokes.','Rinse your skin and hang the razor up to dry.'],
+ 'n-one':['Use it on clean skin with no scented cream.','Hold the skin flat and glide lightly. Don\u2019t press.','Rinse the blade under the tap when you\u2019re done.'],
+ 'n-fw':['Splash with lukewarm water, or use a gentle fragrance-free cleanser.','Rinse well.'],
+ 'n-pat':['Press a clean towel on your skin. Don\u2019t rub.','Use a fresh Cliganic cloth for your face.','Stay slightly damp for the lotion.'],
+ 'n-peach':['Put a thin layer only on bump-prone spots, following the label.','Let it dry.','Layer lotion over it.','Skip it on shave nights and on broken skin.'],
+ 'n-cv':['Start within 2 minutes of drying off.','Smooth lotion over your body while your skin is still a little damp.','Use a separate small amount for your face and neck.'],
+ 'n-ser':['Towel-dry your hair first.','Part your hair in a few rows and roll the serum along your scalp and hairline.','Massage it in with your fingertips.','Leave it in and wash your hands.'],
+ 'n-bd':['Use medium heat near your scalp.','Lift the roots with your fingers as you dry.','Keep going until the roots feel fully dry, not just the ends.']
+};
+const howOf=a=>Array.isArray(a)?a.filter(s=>typeof s==='string'&&s.trim()).slice(0,10).map(s=>s.trim().slice(0,200)):null;
 const okCustom=x=>x&&typeof x==='object'&&typeof x.id==='string'&&/^c-[a-z0-9]+$/.test(x.id)&&GROUPS[x.sec]&&GROUPS[x.sec].includes(x.g)&&WHEN.includes(x.when)&&typeof x.t==='string'&&x.t;
 function ED(){
  const e=S.edit=OBJ(S.edit);e.hide=OBJ(e.hide);e.text=OBJ(e.text);e.order=OBJ(e.order);
@@ -482,7 +528,7 @@ function ED(){
  return e;
 }
 const tmOf=v=>{v=Math.round(+v);return v>0&&v<=3600?v:0};
-function stepOf(x){const o=ED().text[x.id];if(!o||typeof o!=='object')return {...x,d:String(x.d||''),tm:tmOf(x.tm)};return {...x,t:typeof o.t==='string'&&o.t?o.t:x.t,d:typeof o.d==='string'?o.d:String(x.d||''),tm:o.tm!=null?tmOf(o.tm):tmOf(x.tm)}}
+function stepOf(x){const o=ED().text[x.id],base=howOf(x.how)||HOWTO[x.id]||[];if(!o||typeof o!=='object')return {...x,d:String(x.d||''),tm:tmOf(x.tm),how:base};return {...x,t:typeof o.t==='string'&&o.t?o.t:x.t,d:typeof o.d==='string'?o.d:String(x.d||''),tm:o.tm!=null?tmOf(o.tm):tmOf(x.tm),how:howOf(o.how)||base}}
 function allSteps(sec,g){
  const e=ED(),list=[...CAT,...e.custom].filter(x=>x.sec===sec&&x.g===g),ord=e.order[sec+'|'+g];
  if(Array.isArray(ord)){const pos=id=>{const i=ord.indexOf(id);return i<0?1e6:i};list.sort((a,b)=>pos(a.id)-pos(b.id))}
@@ -497,7 +543,7 @@ function dayGroups(sec,w){
 const morning=w=>dayGroups('m',w),night=w=>dayGroups('n',w);
 
 const flat=gs=>gs.flatMap(g=>g[1]);
-const COL={};let JUST=null;
+const COL={},HOW={};let JUST=null;
 const greet=()=>{const hr=new Date().getHours();return hr<5?'Late night':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'};
 
 function renderToday(){
@@ -516,7 +562,7 @@ function renderToday(){
  $('dchips').innerHTML=ch.map((x,i)=>'<span class="chip'+(i===0?' on':'')+'">'+x+'</span>').join('');
  const m=morning(w),n=night(w);
  const now=new Date(),eve=off===0?now.getHours()>=14:false;
- const draw=(gs,pre)=>gs.map(g=>'<div class="grp"><h3>'+esc(g[0])+'</h3>'+g[1].map(x=>{const id=pre+x.id;return '<button class="step'+(c[id]?' done':'')+'" data-id="'+id+'" aria-pressed="'+(!!c[id])+'"><span class="box"></span><span><span class="st">'+esc(x.t)+'</span>'+(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+'<span class="sd">'+esc(x.d)+'</span>'+(x.tm&&!c[id]&&off===0?'<span class="tm'+(TM&&TM.id===id?' run':'')+'" data-tm="'+x.tm+'" data-for="'+id+'">'+tmLabel(id,x.tm)+'</span>':'')+'</span></button>'}).join('')+'</div>').join('');
+ const draw=(gs,pre)=>gs.map(g=>'<div class="grp"><h3>'+esc(g[0])+'</h3>'+g[1].map(x=>{const id=pre+x.id;return '<button class="step'+(c[id]?' done':'')+'" data-id="'+id+'" aria-pressed="'+(!!c[id])+'"><span class="box"></span><span><span class="st">'+esc(x.t)+'</span>'+(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+'<span class="sd">'+esc(x.d)+'</span>'+'<span class="pills">'+(x.tm&&!c[id]&&off===0?'<span class="tm'+(TM&&TM.id===id?' run':'')+'" data-tm="'+x.tm+'" data-for="'+id+'">'+tmLabel(id,x.tm)+'</span>':'')+(x.how.length?'<span class="hw'+(HOW[id]?' run':'')+'" data-how="'+esc(id)+'">'+(HOW[id]?'Hide steps':'How to')+'</span>':'')+'</span>'+(HOW[id]&&x.how.length?'<span class="how">'+x.how.map((s,i)=>'<span><b>'+(i+1)+'</b><span>'+esc(s)+'</span></span>').join('')+'</span>':'')+'</span></button>'}).join('')+'</div>').join('');
  const cnt=gs=>{const a=flat(gs);return [a.filter(x=>c[x.id]).length,a.length]};
  const secs=[['m','Morning',isWash((w+6)%7)?'after a wash night':'dry-shampoo morning',m],['n','Tonight',isWash(w)?(isTreat(w)?'wash and treatment':'wash night'):'body only',n]];
  if(eve)secs.reverse();
@@ -647,6 +693,8 @@ function bind(){
   if(e.target.id==='gowork'){tab('set');return}
   const sh=e.target.closest('.sh');if(sh){const sc=sh.parentElement,k=dkey(dayAt(off))+sc.dataset.s;COL[k]=sc.classList.contains('closed');renderToday();return}
   if(e.target.closest('#rfb,#gob')){loadLive(true);return}
+  const hw=e.target.closest('.hw');if(hw){HOW[hw.dataset.how]=!HOW[hw.dataset.how];renderToday();return}
+  if(e.target.closest('.how'))return;
   const tm=e.target.closest('.tm');if(tm){const id=tm.dataset.for;if(TM&&TM.id===id)stopTimer();else startTimer(id,+tm.dataset.tm);renderToday();return}
   const b=e.target.closest('.step');if(!b)return;
   const k=dkey(dayAt(off)),id=b.dataset.id,on=!(S.checks[k]&&S.checks[k][id]);
@@ -876,7 +924,7 @@ function editForm(s,sec,g,cust){
  const e=ED();
  return '<form class="ef" data-id="'+(s?esc(s.id):'')+'" data-g="'+sec+'|'+esc(g)+'"><label>Step<input id="ef-t" maxlength="80" required value="'+esc(s?s.t:'')+'"></label><label>Note<input id="ef-d" maxlength="160" value="'+esc(s?s.d:'')+'"></label>'+
   (cust?'<label>Show on<select id="ef-w">'+WHEN.map(k=>'<option value="'+k+'"'+((s?s.when:'always')===k?' selected':'')+'>'+COND[k][0]+'</option>').join('')+'</select></label>':'<p class="note">Shows on: '+COND[s.when][0]+'</p>')+
-  '<label>Timer in seconds (optional)<input id="ef-tm" type="number" inputmode="numeric" min="0" max="3600" value="'+(s&&s.tm?s.tm:'')+'"></label>'+
+  '<label>How-to steps, one per line (optional)<textarea id="ef-h" rows="4">'+esc(s?s.how.join('\n'):'')+'</textarea></label><label>Timer in seconds (optional)<input id="ef-tm" type="number" inputmode="numeric" min="0" max="3600" value="'+(s&&s.tm?s.tm:'')+'"></label>'+
   '<div class="seg"><button type="submit">Save</button><button type="button" data-act="cancel">Cancel</button>'+(s&&cust?'<button type="button" data-act="del" data-id="'+esc(s.id)+'">Delete</button>':'')+(s&&!cust&&e.text[s.id]?'<button type="button" data-act="reset" data-id="'+esc(s.id)+'">Reset</button>':'')+'</div></form>';
 }
 function renderEdit(){
@@ -915,13 +963,13 @@ function bindEdit(){
   renderEdit();
  });
  $('edlist').addEventListener('submit',ev=>{
-  ev.preventDefault();const f=ev.target,e=ED(),id=f.dataset.id,t=$('ef-t').value.trim().slice(0,80),d=$('ef-d').value.trim().slice(0,160),tm=tmOf($('ef-tm').value),w=$('ef-w')?$('ef-w').value:null;
+  ev.preventDefault();const f=ev.target,e=ED(),id=f.dataset.id,t=$('ef-t').value.trim().slice(0,80),d=$('ef-d').value.trim().slice(0,160),tm=tmOf($('ef-tm').value),w=$('ef-w')?$('ef-w').value:null,how=howOf($('ef-h').value.split('\n'))||[];
   if(!t)return;
   if(id){const x=findStep(id);if(!x)return;
-   if(id.slice(0,2)==='c-')mut(()=>{const y=e.custom.find(z=>z.id===id);if(y){y.t=t;y.d=d;y.tm=tm;if(WHEN.includes(w))y.when=w}histToday()});
-   else mut(()=>{e.text[id]={t,d,tm}});
+   if(id.slice(0,2)==='c-')mut(()=>{const y=e.custom.find(z=>z.id===id);if(y){y.t=t;y.d=d;y.tm=tm;y.how=how;if(WHEN.includes(w))y.when=w}histToday()});
+   else mut(()=>{e.text[id]={t,d,tm,how}});
   }else{const [sec,g]=String(f.dataset.g).split('|');if(!GROUPS[sec]||!GROUPS[sec].includes(g))return;
-   mut(()=>{e.custom.push({id:'c-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),sec,g,when:WHEN.includes(w)?w:'always',t,d,tm,at:Date.now()});histToday()})}
+   mut(()=>{e.custom.push({id:'c-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),sec,g,when:WHEN.includes(w)?w:'always',t,d,tm,how,at:Date.now()});histToday()})}
   EDIT=null;renderEdit();
  });
 }
