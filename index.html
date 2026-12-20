@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#2a1b2a">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Routine</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Routine">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16111a;--bg2:#2a1b2a;--hd:#2a1b2a;--nav:rgba(14,10,16,.92);--pat:none;--card:rgba(34,26,38,.9);--card2:#2c2231;--line:#3b2e41;--ink:#f7eef3;--mute:#bfaeb9;--pink:#ff8fb8;--rose:#f4c6d7;--deep:#0e0a10;--warn:#ffd36e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+#bgl{position:fixed;inset:0;z-index:-1;background:var(--pat),linear-gradient(180deg,var(--bg2),var(--bg) 70%);transition:background .4s}
+body{margin:0;background:var(--bg);transition:color .3s;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Zen Maru Gothic",Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(96px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;background:var(--card2);color:var(--rose);border:1px solid var(--line)}
+.chip.on{background:var(--pink);color:var(--deep);border-color:var(--pink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.mute{color:var(--mute)}
+.view{display:none}.view.show{display:block}
+</style>
+</head>
+<body>
+<div id="bgl"></div>
+
+<style>
+header{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--hd),transparent);padding:calc(18px + env(safe-area-inset-top)) 16px 20px}
+.hin{max-width:640px;margin:0 auto;position:relative}
+.bow{position:absolute;right:0;top:-6px;width:84px;opacity:.95}
+header h1{font-size:clamp(30px,8vw,40px);font-weight:900;max-width:72%}
+.hsub{margin:4px 0 0;font-size:14px;color:var(--ink);opacity:.85;font-weight:700}
+.day{margin-top:16px;padding:14px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 18px #0003}
+.day[hidden]{display:none}
+header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--bg),0 0 2px var(--bg)}
+.dnav{display:flex;align-items:center;gap:10px}
+.dnav button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;padding:0}
+.dnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dlab{flex:1;text-align:center}
+.dlab b{display:block;font-size:18px}
+.dlab span{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.prog{margin-top:14px;height:10px;border-radius:99px;background:var(--card2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--pink);border-radius:99px;transition:width .3s}
+.ptxt{font-size:13px;color:var(--mute);margin-top:6px}
+.look{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:800;color:var(--rose)}
+.look i,.sw{width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px var(--line);flex:none}
+</style>
+<header>
+<div class="hin">
+<svg class="bow" viewBox="0 0 120 90" aria-hidden="true"><path d="M60 42C40 10 8 8 10 34c2 22 30 22 50 8z" fill="var(--pink)"/><path d="M60 42c20-32 52-34 50-8-2 22-30 22-50 8z" fill="var(--pink)"/><path d="M60 42C44 20 22 18 22 32c0 12 20 14 38 10z" fill="var(--rose)" opacity=".55"/><path d="M60 42c16-22 38-24 38-10 0 12-20 14-38 10z" fill="var(--rose)" opacity=".55"/><path d="M54 46l-14 40 12-6 8 8 4-42z" fill="var(--rose)"/><path d="M66 46l12 40-12-5-6 7-2-42z" fill="var(--rose)"/><ellipse cx="60" cy="43" rx="10" ry="9" fill="var(--pink)"/><ellipse cx="57" cy="40" rx="3" ry="2" fill="#fff" opacity=".6"/></svg>
+<h1 id="ttl">Today</h1>
+<p class="hsub" id="hsub"></p>
+<div class="day" id="day">
+<div class="dnav" id="dnav">
+<button id="prev" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="dlab"><b id="dname">…</b><span id="ddate"></span></div>
+<button id="next" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="chips" id="dchips"></div>
+<div class="prog"><i id="pbar"></i></div>
+<div class="ptxt" id="ptxt"></div>
+<div class="look"><i></i><span id="look"></span></div>
+</div>
+</div>
+</header>
+
+<main>
+
+<style>
+.sec{margin-top:18px}
+.sh{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px 2px;min-height:48px}
+.sh h2{font-size:24px}
+.sh small{font:600 13px Nunito,sans-serif;color:var(--mute);flex:1}
+.cnt{font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--card2);color:var(--rose);border:1px solid var(--line)}
+.cnt.full{background:var(--pink);color:var(--deep);border-color:var(--pink)}
+.chev{width:22px;height:22px;flex:none;transition:transform .25s;stroke:var(--mute);fill:none;stroke-width:2.5}
+.sec.closed .chev{transform:rotate(-90deg)}
+.sec.closed .body{display:none}
+.body{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.step,.wd,.seg button,nav button,.dnav button{transition:transform .12s,background .2s,border-color .2s}
+.step:active,.wd:active,.seg button:active,nav button:active,.dnav button:active{transform:scale(.97)}
+.step.just .box{animation:pop .35s ease}
+.view.show{animation:fade .25s ease}
+.live{display:grid;gap:10px;margin-top:16px}
+.wx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--pink) 22%,var(--card)),var(--card));border:1px solid var(--line)}
+.wt{font:900 52px/1 "Zen Maru Gothic",sans-serif;letter-spacing:-1px}
+.wc b{display:block;font-size:17px}
+.wc span{font-size:14px;color:var(--mute)}
+.ws{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.ws div{background:var(--card2);border-radius:12px;padding:6px 8px;text-align:center}
+.ws small{display:block;font-size:12px;color:var(--mute)}
+.ws b{font-size:15px}
+.tip{grid-column:1/-1;margin-top:10px;font-size:15px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--pink) 14%,transparent);border:1px solid color-mix(in srgb,var(--pink) 40%,transparent)}
+.tip b{color:var(--pink)}
+.news{padding:16px 18px;border-radius:22px}
+.news h2{font-size:19px;margin-bottom:6px}
+.ni{padding:10px 0;border-top:1px solid var(--line)}
+.ni:first-of-type{border-top:0}
+.ni a,.ni b{color:var(--ink);font-weight:800;text-decoration:none;display:block}
+.ni a:hover{color:var(--pink)}
+.ni p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.lf{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-top:4px}
+.rf{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:800;font-size:14px}
+.go{min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--pink);color:var(--deep);font-weight:800;margin-top:8px}
+.cr{margin:6px 0 0;font-size:12px}.cr a{color:var(--mute)}
+.shim{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--card2),var(--line),var(--card2));background-size:200% 100%;animation:sh 1.2s linear infinite;margin:8px 0}
+@keyframes sh{to{background-position:-200% 0}}
+.grp{margin-top:12px}
+.grp h3{font-size:15px;color:var(--pink);margin:0 0 6px 2px}
+.step{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:0 2px 10px #0002;margin-bottom:8px;min-height:44px}
+.box{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid var(--pink);display:grid;place-items:center;margin-top:1px}
+.step.done{background:transparent;border-style:dashed}
+.step.done .box{background:var(--pink)}
+.step.done .box::after{content:"";width:10px;height:6px;border:3px solid var(--deep);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.step.done .st{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--mute)}
+.st{font-weight:700}
+.sd{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:var(--warn);margin-left:4px}
+.note{font-size:14px;color:var(--mute);margin:8px 2px 0}
+.setlink{background:none;border:0;color:var(--pink);font-weight:800;text-decoration:underline;padding:0}
+</style>
+<section class="view show" id="v-today">
+<div class="live" id="live" hidden>
+<div class="wx" id="wx"></div>
+</div>
+<div id="secs"></div>
+<p class="note" id="worknote"></p>
+</section>
+
+<style>
+.wk{display:grid;gap:8px;margin-top:20px}
+.wd{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.wd.today{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.wd .sw{width:12px;height:12px}
+.wd .dn{flex:none;width:46px;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px;color:var(--rose)}
+.wd .dc{display:flex;flex-wrap:wrap;gap:5px}
+.set{margin-top:26px}
+.set h2{font-size:22px;margin-bottom:10px}
+.row{margin-top:16px}
+.row label,.row .lb{display:block;font-weight:800;margin-bottom:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.seg button.on{background:var(--pink);color:var(--deep);border-color:var(--pink)}
+.seg.days button{flex:1 1 0;padding:0}
+.row label.addb,.addb{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;background:var(--pink);color:var(--deep);font-weight:800;cursor:pointer;margin-top:10px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.th{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.th.cur{border-color:var(--pink)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:#000a;color:#fff;font-weight:900}
+.ghost{margin-top:18px;min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--mute);font-weight:700}
+</style>
+<section class="view" id="v-week">
+<div class="wk" id="wk"></div>
+<div class="set card" id="settings">
+<h2>Settings</h2>
+<p class="note">Everything is saved on this phone. Deleting the app icon or clearing Safari website data erases it.</p>
+<div class="row"><span class="lb">Wash schedule</span><div class="seg" id="s-wash"><button data-v="eod">Every other day</button><button data-v="daily">Every day</button></div><p class="note">Every other day: wash Mon, Wed, Sat with dry shampoo in between. Treatment stays Mon, Wed, Sat either way.</p></div>
+<div class="row"><span class="lb">Shave and scrub nights</span><div class="seg days" id="s-shave"></div><p class="note">Pick 2 or 3. Peach Slices goes on the other nights.</p></div>
+<div class="row"><span class="lb">Work days</span><div class="seg days" id="s-work"></div></div>
+<div class="row"><span class="lb">Background</span><div class="seg" id="s-bg"><button data-v="themes">Daily themes</button><button data-v="photos">My pictures</button></div>
+<label class="addb" for="bgfile">Add pictures</label><input class="vh" type="file" id="bgfile" accept="image/*" multiple>
+<div class="thumbs" id="thumbs"></div>
+<p class="note" id="bgnote">Save pictures you like to your phone, then add them here. They rotate one per day, and the colors match each picture.</p></div>
+<button class="ghost" id="clr">Clear today's checkmarks</button>
+</div>
+</section>
+
+<style>
+.reo{margin-top:20px}
+.reo h2{font-size:22px}
+.reo ul{margin:10px 0 0;padding-left:20px}
+.reo li{margin:4px 0}
+.copy{margin-top:12px;min-height:44px;padding:0 16px;border-radius:14px;border:0;background:var(--pink);color:var(--deep);font-weight:800}
+.pg{margin-top:22px}
+.pg h3{font-size:17px;color:var(--pink);margin-bottom:8px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.pr b{display:block}
+.pr .pn{font-size:14px;color:var(--mute)}
+.pr .seg{margin-top:10px}
+.pr .seg button{flex:1 1 0;min-height:40px}
+.pr .seg button.low.on{background:var(--warn);border-color:var(--warn)}
+.pr .seg button.out.on{background:#ff6b6b;border-color:#ff6b6b}
+</style>
+<section class="view" id="v-prod">
+<div class="reo card"><h2>Reorder list</h2><div id="reo"></div><button class="copy" id="copy">Copy list</button><span class="note" id="copied"></span></div>
+<div id="prods"></div>
+</section>
+
+<style>
+.heads{margin-top:20px;border-color:var(--warn)}
+.heads h2{font-size:22px;color:var(--warn)}
+.heads ol{margin:10px 0 0;padding-left:20px}
+.heads li{margin:8px 0}
+.srch{width:100%;margin-top:18px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Nunito,sans-serif;padding:0 14px}
+.fg{margin-top:20px}
+.fg h3{font-size:17px;color:var(--pink);margin-bottom:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+summary{list-style:none;padding:14px;font-weight:800;min-height:44px;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--pink);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details ul{margin:0;padding:0 16px 14px 34px}
+details li{margin:5px 0}
+</style>
+<section class="view" id="v-fix">
+<div class="heads card">
+<h2>Gaps in the plan</h2>
+<ol>
+<li><b>No sunscreen.</b> Add a fragrance-free face SPF 30+ every morning, after CeraVe and before makeup. Skin needs it daily, especially if Peach Slices has exfoliating acids.</li>
+<li><b>No face cleanser.</b> The eos body wash and shave cream are scented, and your face, neck and bikini line react to fragrance. Keep both off those areas and use a gentle fragrance-free cleanser (like CeraVe Hydrating) on your face.</li>
+<li><b>Lots of heat.</b> Blow-drying at night plus a blow-dry and flat iron every morning adds up. Use heat protectant every time, keep the iron around 300–350°F, and on dry-shampoo mornings only blow-dry the dented spots.</li>
+<li><b>Work days.</b> Bangs over one eye aren't safe around box cutters and ladders. Clip them to the side during your shift.</li>
+<li><b>If dry-shampoo days look bad</b> after a sweaty shift, switch to "Every day" in Week → Settings.</li>
+</ol>
+</div>
+<input class="srch" id="q" type="search" placeholder="Search problems, like flat or bumps" aria-label="Search problems">
+<div id="fixes"></div>
+</section>
+
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right));z-index:5}
+nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+nav button{min-height:52px;border:0;background:none;border-radius:14px;font-weight:800;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--pink);background:color-mix(in srgb,var(--pink) 14%,transparent)}
+</style>
+<nav aria-label="Sections"><div>
+<button data-t="today" class="on"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Today</button>
+<button data-t="week"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Week</button>
+<button data-t="prod"><svg viewBox="0 0 24 24"><path d="M9 3h6v4H9z"/><path d="M8 7h8l1 4v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9z"/></svg>Products</button>
+<button data-t="fix"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3 2.4c-.6.2-.5.8-.5 1.6M12 17h.01"/></svg>Fix</button>
+</div></nav>
+
+<script>
+{
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const KEY='routine-app-v1';
+const $=i=>document.getElementById(i);
+let S={checks:{},set:{wash:'eod',shave:[1,4],work:[]},prod:{},tab:'today'};
+let off=0;
+
+let HADLOCAL=false;
+const load=()=>{try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)HADLOCAL=true;if(r)S={...S,...r,set:{...S.set,...(r.set||{})}}}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayAt=o=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+o);return d};
+
+const isWash=w=>S.set.wash==='daily'||w===1||w===3||w===6;
+const isTreat=w=>w===1||w===3||w===6;
+const isDetox=w=>w===6;
+const isShave=w=>S.set.shave.includes(w);
+const isWork=w=>S.set.work.includes(w);
+
+
+const svgUrl=s=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" '+s+'</svg>')+'")';
+const T=[
+ {n:'Moon and clouds',bg:'#131420',bg2:'#262840',hd:'#2c2e4a',card:'rgba(34,35,54,.9)',card2:'#30324a',line:'#43456a',ink:'#f1f0fa',mute:'#b4b3cc',pink:'#c8c3ff',rose:'#e6e2f5',warn:'#ffe08a',deep:'#0f1020',nav:'rgba(15,16,32,.93)',
+  pat:svgUrl('width="96" height="96"><path d="M34 16a12 12 0 1 0 10 19 10 10 0 1 1-10-19z" fill="#e6e2f5" opacity=".16"/><path d="M58 70a8 8 0 0 1 15-3 6 6 0 0 1 3 11H58a5 5 0 0 1 0-8z" fill="#ffffff" opacity=".07"/><circle cx="80" cy="20" r="1.4" fill="#fff" opacity=".4"/><circle cx="14" cy="76" r="1.2" fill="#fff" opacity=".35"/>')},
+ {n:'Midnight ribbon',bg:'#16111a',bg2:'#2a1b2a',hd:'#2a1b2a',card:'rgba(34,26,38,.9)',card2:'#2c2231',line:'#3b2e41',ink:'#f7eef3',mute:'#bfaeb9',pink:'#ff8fb8',rose:'#f4c6d7',warn:'#ffd36e',deep:'#0e0a10',nav:'rgba(14,10,16,.93)',
+  pat:svgUrl('width="64" height="64"><g fill="#ff8fb8" opacity=".16" transform="translate(32 32)"><path d="M0 0C-6-9-15-9-15-2s9 6 15 2zM0 0c6-9 15-9 15-2s-9 6-15 2z"/><path d="M-1 1l-5 10 4-1 2 3zM1 1l5 10-4-1-2 3z"/><circle r="2.6"/></g>')},
+ {n:'Black lace',bg:'#0b0b0d',bg2:'#1c1a1f',hd:'#1f1d22',card:'rgba(24,23,27,.92)',card2:'#26242a',line:'#3a373f',ink:'#f5f3f5',mute:'#b2adb5',pink:'#ff4d7a',rose:'#ffd1dc',warn:'#ffd36e',deep:'#0b0b0d',nav:'rgba(8,8,10,.94)',
+  pat:svgUrl('width="40" height="40"><g fill="none" stroke="#ffffff" stroke-opacity=".11"><circle cx="20" cy="20" r="8"/><circle cx="20" cy="20" r="3"/><circle cx="0" cy="0" r="8"/><circle cx="40" cy="0" r="8"/><circle cx="0" cy="40" r="8"/><circle cx="40" cy="40" r="8"/></g>')},
+ {n:'Lilac hearts',bg:'#1a1226',bg2:'#33204d',hd:'#3a2457',card:'rgba(39,27,56,.9)',card2:'#3a2852',line:'#503a6d',ink:'#f6effd',mute:'#c3b3d6',pink:'#c9a2ff',rose:'#ead9ff',warn:'#ffd36e',deep:'#160d22',nav:'rgba(22,13,34,.93)',
+  pat:svgUrl('width="48" height="48"><path d="M24 33l-8-8a4.5 4.5 0 0 1 8-5.6 4.5 4.5 0 0 1 8 5.6z" fill="#c9a2ff" opacity=".17"/><path d="M4 8l-3-3a1.7 1.7 0 0 1 3-2 1.7 1.7 0 0 1 3 2z" fill="#ffffff" opacity=".12"/>')},
+ {n:'Strawberry milk',light:1,bg:'#ffe3ec',bg2:'#fff4f8',hd:'#ffd0df',card:'rgba(255,255,255,.9)',card2:'#ffffff',line:'#f4bccf',ink:'#3a1f2b',mute:'#8a6474',pink:'#e8457f',rose:'#b8365f',warn:'#b86b00',deep:'#ffffff',nav:'rgba(255,246,249,.95)',
+  pat:svgUrl('width="40" height="40"><rect width="20" height="20" fill="#ff9cbf" opacity=".16"/><rect x="20" y="20" width="20" height="20" fill="#ff9cbf" opacity=".16"/><rect x="20" width="20" height="20" fill="#ff9cbf" opacity=".06"/><rect y="20" width="20" height="20" fill="#ff9cbf" opacity=".06"/>')},
+ {n:'Starry night',bg:'#0a0f1f',bg2:'#17213d',hd:'#1b2747',card:'rgba(20,28,52,.9)',card2:'#1f2a4a',line:'#2f3d66',ink:'#eef3ff',mute:'#a9b5d3',pink:'#9fd8ff',rose:'#ffc6dd',warn:'#ffd36e',deep:'#0a0f1f',nav:'rgba(8,12,26,.94)',
+  pat:svgUrl('width="110" height="110"><path d="M24 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffffff" opacity=".45"/><path d="M80 66l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3z" fill="#ffc6dd" opacity=".5"/><circle cx="70" cy="22" r="1.3" fill="#fff" opacity=".5"/><circle cx="30" cy="88" r="1" fill="#fff" opacity=".4"/><circle cx="98" cy="100" r="1.2" fill="#9fd8ff" opacity=".5"/>')},
+ {n:'Cherry',bg:'#1e0910',bg2:'#3d0f1c',hd:'#4a1222',card:'rgba(45,16,25,.9)',card2:'#4a1a28',line:'#632636',ink:'#fff0f3',mute:'#d8aab5',pink:'#ff5c6c',rose:'#ffc2cb',warn:'#ffd36e',deep:'#1e0910',nav:'rgba(24,7,12,.94)',
+  pat:svgUrl('width="60" height="60"><g transform="translate(22 14)"><path d="M8 0C6 6 2 10 0 15M8 0c1 6 4 10 6 15" stroke="#7fae5a" stroke-width="1.5" fill="none" opacity=".4"/><circle cx="0" cy="18" r="4.6" fill="#ff5c6c" opacity=".3"/><circle cx="14" cy="18" r="4.6" fill="#ff5c6c" opacity=".3"/></g>')}
+];
+const VK=['bg','bg2','hd','card','card2','line','ink','mute','pink','rose','warn','deep','nav','pat'];
+let BG=[],IDB=null;
+const idbOpen=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('routine-bg',1);r.onupgradeneeded=()=>r.result.createObjectStore('pics',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const idbReq=(mode,fn)=>new Promise((res,rej)=>{const tx=IDB.transaction('pics',mode),rq=fn(tx.objectStore('pics'));tx.oncomplete=()=>res(rq.result);tx.onerror=tx.onabort=()=>rej(tx.error)});
+async function loadPics(){
+ try{IDB=await idbOpen();const rows=await idbReq('readonly',s=>s.getAll());
+  BG=rows.filter(b=>b&&b.buf&&b.pal).sort((a,b)=>(a.t||0)-(b.t||0)).map(b=>({id:b.id,pal:b.pal,t:b.t,url:URL.createObjectURL(new Blob([b.buf],{type:b.type||'image/jpeg'}))}));
+  refresh();
+ }catch(e){IDB=null}
+}
+const bgUrl=b=>b.url;
+const usePics=()=>S.set.bg==='photos'&&BG.length>0;
+const picIdx=d=>Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)%BG.length;
+function themeFor(d){
+ if(usePics()){const i=picIdx(d),b=BG[i];return {...b.pal,n:'picture '+(i+1)+' of '+BG.length,pat:'linear-gradient(180deg,'+b.pal.ov1+','+b.pal.ov2+'),url("'+bgUrl(b)+'") center/cover no-repeat'}}
+ return T[d.getDay()];
+}
+const hsl=(h,s,l,a)=>'hsl('+Math.round(h)+' '+Math.round(s*100)+'% '+Math.round(l*100)+'%'+(a!=null?' / '+a:'')+')';
+function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]}
+function palette(px){
+ let R=0,G=0,B=0,n=0;const bk={};
+ for(let i=0;i<px.length;i+=4){const r=px[i],g=px[i+1],b=px[i+2];R+=r;G+=g;B+=b;n++;const [h,s,l]=toHsl(r,g,b);if(s>.3&&l>.3&&l<.85){const k=Math.floor(h/30);const e=bk[k]||(bk[k]={w:0,h:0,s:0,l:0});const w=s*s;e.w+=w;e.h+=h*w;e.s+=s*w;e.l+=l*w}}
+ const [ah,as]=toHsl(R/n,G/n,B/n);
+ let best=null;for(const k in bk)if(!best||bk[k].w>best.w)best=bk[k];
+ let ph=330,ps=.9;if(best){ph=best.h/best.w;ps=Math.max(.55,best.s/best.w)}
+ const bs=Math.min(as,.4),bh=best&&as<.12?ph:ah;
+ return {bg:hsl(bh,bs,.07),bg2:hsl(bh,bs,.13),hd:hsl(bh,bs,.12,.6),card:hsl(bh,bs,.11,.86),card2:hsl(bh,bs,.17),line:hsl(bh,bs,.3),ink:'#f8f4f6',mute:hsl(bh,.18,.78),pink:hsl(ph,ps,.72),rose:hsl(ph,ps*.7,.86),warn:'#ffd36e',deep:hsl(bh,bs,.07),nav:hsl(bh,bs,.06,.93),ov1:hsl(bh,bs,.06,.35),ov2:hsl(bh,bs,.06,.82)};
+}
+const loadImg=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
+const canPics=()=>!!IDB;
+const picWhy=()=>'Pictures can\u2019t be saved in this browser. Turn off Private Browsing and try again.';
+async function storePic(im){
+ const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ const sm=document.createElement('canvas');sm.width=sm.height=40;const sx=sm.getContext('2d');sx.drawImage(im,0,0,40,40);
+ const pal=palette(sx.getImageData(0,0,40,40).data);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!blob)throw new Error('encode');
+ const row={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),buf:await blob.arrayBuffer(),type:'image/jpeg',pal,t:Date.now()};
+ await idbReq('readwrite',s=>s.put(row));
+ BG.push({id:row.id,pal,t:row.t,url:URL.createObjectURL(blob)});
+}
+async function addPics(files){
+ const list=[...files].filter(f=>/^image\//.test(f.type));if(!list.length)return;
+ if(!canPics()){$('bgnote').textContent=picWhy();return}
+ let ok=0,bad=0;
+ for(const [i,f] of list.entries()){
+  $('bgnote').textContent='Saving picture '+(i+1)+' of '+list.length+'\u2026';
+  const u=URL.createObjectURL(f);
+  try{await storePic(await loadImg(u));ok++}catch(e){bad++}
+  URL.revokeObjectURL(u);
+ }
+ if(ok)mut(()=>{S.set.bg='photos'});
+ $('bgnote').textContent=(ok?ok+(ok===1?' picture':' pictures')+' saved on this phone.':'')+(bad?' '+bad+' couldn\u2019t be saved. Try again.':'');
+ renderWeek();applyTheme(dayAt(0));
+}
+function applyTheme(d){
+ const w=d.getDay(),t=themeFor(d),r=document.documentElement.style;
+ VK.forEach(k=>r.setProperty('--'+k,t[k]));
+ r.colorScheme=t.light?'light':'dark';
+ $('look').textContent=DN[w]+'\u2019s look: '+t.n;
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.bg2;
+}
+
+const s=(id,t,d,tag)=>({id,t,d,tag});
+
+function morning(w){
+ const washed=isWash((w+6)%7);
+ const hair=washed?[
+  s('m-mist','Mist hair lightly','BeautifyBeauties mister, plain water, just enough to reset bedhead.'),
+  s('m-prot','Heat protectant','Spray through the lengths and the bangs.'),
+  s('m-dry','Blow-dry for lift','Crown up and forward with your fingers. Bangs toward the swept side.')
+ ]:[
+  s('m-ds','Dry shampoo at the roots','COLAB, 6–8 in away. Crown and part.'),
+  s('m-ds2','Wait 30–60 s, then massage in','Fingertips at the roots for volume.'),
+  s('m-mist2','Mist only the dented spots','Skip if your hair held its shape overnight.'),
+  s('m-prot2','Heat protectant','Lengths and bangs.'),
+  s('m-dry2','Quick blow-dry','Just the misted spots and the crown, not a full dry.')
+ ];
+ const style=[
+  s('m-iron','Flat iron, about 300–350°F','Bangs diagonal across one eye with straight, pointed tips. Crown and back layers flicked out and up.'),
+  s('m-cool','Let it cool completely','Touching warm hair flattens it.'),
+  s('m-tex','Texture spray at the roots and crown','Kristin Ess Dry Finish, a light mist.'),
+  s('m-clay','Clay on the tips','Pea-sized Pacinos, warmed between fingertips. Pinch and twist into sharp pieces.'),
+  s('m-clip',isWork(w)?'Clip the bangs to the side for work':'Button clips on the swept side',isWork(w)?'Keep your eyes clear for box cutters and ladders. Unclip after the shift.':'One or two black-and-white clips.')
+ ];
+ const face=[
+  s('m-face','Rinse face with lukewarm water','A gentle cleanser if you have one. Pat dry with a Cliganic cloth.'),
+  s('m-cera','CeraVe Daily Moisturizing Lotion','Face and neck.'),
+  s('m-spf','Sunscreen SPF 30+','Fragrance-free, before makeup.','not in your kit yet'),
+  s('m-corr','Peach color corrector','e.l.f., under the eyes and on any dark spots.'),
+  s('m-conc','Concealer (Fair Beige)','Tap in with a fingertip, thin layer.'),
+  s('m-masc','Lash \u2019N Roll mascara','Let it dry before blinking hard.')
+ ];
+ const g=[['Hair: '+(washed?'after a wash night':'dry-shampoo morning'),hair],['Style',style],['Face',face]];
+ if(isWork(w))g.push(['Work bag',[s('m-bag','Pack your touch-up kit','Travel dry shampoo, small clay tin, bobby pins, comb.')]]);
+ return g;
+}
+
+function night(w){
+ const wash=isWash(w);
+ const pre=[s('n-mk','Take off makeup','Garnier micellar water on a Cliganic cloth.')];
+ const hair=[];
+ if(isDetox(w))hair.push(s('n-detox','Detox Water on the scalp','First, before shampoo. Follow the label.'));
+ if(wash){
+  hair.push(s('n-sh','Shampoo, one lather','Purple brush in gentle circles for 30–60 s. Rinse.'));
+  if(isTreat(w))hair.push(s('n-tr','Miracle In-Shower Treatment','Massage a small amount into your scalp until creamy. Rinse well.'));
+  hair.push(s('n-co','Conditioner on mid-lengths and ends','Rinse, then clip your hair up while you wash your body.'));
+ }else{
+  hair.push(s('n-cap','Keep hair dry','Clip it up or wear a shower cap.'));
+  if(w===5&&S.set.wash==='eod')hair.push(s('n-rinse','Optional: water rinse','Only if it feels greasy after work. Conditioner on the ends only, then blow-dry.'));
+ }
+ const body=[s('n-body','eos Vanilla Cashmere body wash','Silicone scrubber, neck to toe. Warm, not hot, water. Keep it off your face.')];
+ if(isShave(w)){
+  body.push(s('n-scrub','Dove sugar scrub','Arms, legs, chest, stomach. Never face or neck. Rinse.'));
+  body.push(s('n-shave','eos shave cream and a fresh Flamingo blade','Light pressure, rinse every 2–3 strokes.'));
+  body.push(s('n-one','OneBlade on face, neck and bikini line','No scented cream on these areas.'));
+ }
+ body.push(s('n-fw','Face: lukewarm water','Or a gentle fragrance-free cleanser.'));
+ const after=[s('n-pat','Pat dry','Clean towel for your body, Cliganic cloth for your face.')];
+ if(!isShave(w))after.push(s('n-peach','Peach Slices Smoothing Solution','Only on bump-prone spots. Skip on shave nights.'));
+ after.push(s('n-cv','CeraVe head to toe within 2 min','While your skin is still a little damp.'));
+ if(wash){
+  after.push(s('n-ser','Scalp serum','Roll onto your scalp and hairline. Leave it in. Wash your hands.'));
+  after.push(s('n-bd','Blow-dry 100% before bed','Roots lifted. Never sleep on damp hair.'));
+ }
+ return [['Before the shower',pre],['Hair',hair],['Body',body],['After the shower',after]];
+}
+
+const flat=gs=>gs.flatMap(g=>g[1]);
+const COL={};let JUST=null;
+const greet=()=>{const hr=new Date().getHours();return hr<5?'Late night':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'};
+
+function renderToday(){
+ const d=dayAt(off),w=d.getDay(),k=dkey(d),c=S.checks[k]||{};
+ applyTheme(d);
+ renderLive();
+ $('dname').textContent=off===0?'Today, '+DN[w]:off===1?'Tomorrow, '+DN[w]:off===-1?'Yesterday, '+DN[w]:DN[w];
+ $('ddate').textContent=MO[d.getMonth()]+' '+d.getDate();
+ const ch=[];
+ ch.push(isWash(w)?(isDetox(w)?'Detox wash night':'Wash night'):'Dry-shampoo day');
+ if(isTreat(w)&&isWash(w))ch.push('Treatment');
+ if(isShave(w))ch.push('Shave night');
+ if(isWork(w))ch.push('Work day');
+ $('dchips').innerHTML=ch.map((x,i)=>'<span class="chip'+(i===0?' on':'')+'">'+x+'</span>').join('');
+ const m=morning(w),n=night(w);
+ const now=new Date(),eve=off===0?now.getHours()>=14:false;
+ const draw=(gs,pre)=>gs.map(g=>'<div class="grp"><h3>'+g[0]+'</h3>'+g[1].map(x=>{const id=pre+x.id;return '<button class="step'+(c[id]?' done':'')+'" data-id="'+id+'" aria-pressed="'+(!!c[id])+'"><span class="box"></span><span><span class="st">'+x.t+'</span>'+(x.tag?'<span class="tag">'+x.tag+'</span>':'')+'<span class="sd">'+x.d+'</span></span></button>'}).join('')+'</div>').join('');
+ const cnt=gs=>{const a=flat(gs);return [a.filter(x=>c[x.id]).length,a.length]};
+ const secs=[['m','Morning',isWash((w+6)%7)?'after a wash night':'dry-shampoo morning',m],['n','Tonight',isWash(w)?(isTreat(w)?'wash and treatment':'wash night'):'body only',n]];
+ if(eve)secs.reverse();
+ const open=id=>{const o=COL[k+id];if(o!=null)return o;if(off!==0)return true;const cur=eve?'n':'m';if(id===cur)return true;const [a,z]=cnt(cur==='m'?m:n);return a===z};
+ $('secs').innerHTML=secs.map(([id,t,sub,gs])=>{const [a,b]=cnt(gs);return '<div class="sec'+(open(id)?'':' closed')+'" data-s="'+id+'"><button class="sh" aria-expanded="'+open(id)+'"><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><h2>'+t+'</h2><small>'+sub+'</small><span class="cnt'+(a===b?' full':'')+'">'+(a===b?'Done':a+' / '+b)+'</span></button><div class="body">'+draw(gs,'')+'</div></div>'}).join('');
+ if(JUST){const el=document.querySelector('[data-id="'+JUST+'"]');if(el)el.classList.add('just');JUST=null}
+ const all=[...flat(m),...flat(n)],done=all.filter(x=>c[x.id]).length;
+ $('pbar').style.width=(all.length?done/all.length*100:0)+'%';
+ $('ptxt').textContent=done+' of '+all.length+' steps done';
+ $('worknote').innerHTML=S.set.work.length?'':'Set your work days in <button class="setlink" id="gowork">Week → Settings</button> to add the work-day steps.';
+}
+
+function renderWeek(){
+ const t=dayAt(0),start=(t.getDay()+6)%7;
+ let h='';
+ for(let i=0;i<7;i++){
+  const o=i-start,d=dayAt(o),w=d.getDay(),c=[];
+  c.push(isWash(w)?(isDetox(w)?'Detox wash':'Wash'):'Dry shampoo');
+  if(isTreat(w)&&isWash(w))c.push('Treatment');
+  if(isShave(w))c.push('Shave');else c.push('Peach Slices');
+  if(isWork(w))c.push('Work');
+  h+='<button class="wd'+(o===0?' today':'')+'" data-o="'+o+'" style="border-left:4px solid '+themeFor(d).pink+'"><span class="dn">'+DS[w]+'</span><span class="dc">'+c.map((x,j)=>'<span class="chip'+(j===0&&isWash(w)?' on':'')+'">'+x+'</span>').join('')+'</span></button>';
+ }
+ $('wk').innerHTML=h;
+ document.querySelectorAll('#s-wash button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.set.wash));
+ const days=(id,arr)=>{$(id).innerHTML=[1,2,3,4,5,6,0].map(w=>'<button data-w="'+w+'" class="'+(arr.includes(w)?'on':'')+'" aria-pressed="'+arr.includes(w)+'">'+DS[w][0]+DS[w][1]+'</button>').join('')};
+ days('s-shave',S.set.shave);days('s-work',S.set.work);
+ document.querySelectorAll('#s-bg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.set.bg||'themes')));
+ const ci=BG.length?picIdx(dayAt(0)):-1;
+ $('thumbs').innerHTML=BG.map((b,i)=>'<div class="th'+(i===ci&&usePics()?' cur':'')+'"><img alt="Background '+(i+1)+'" src="'+bgUrl(b)+'"><button data-del="'+b.id+'" aria-label="Remove picture '+(i+1)+'">\u00d7</button></div>').join('');
+}
+
+const P=[
+ ['Hair care',[
+  ['dg-sh','Dr. Groot Hair Thickening Shampoo','Every wash night'],
+  ['dg-tr','Dr. Groot Miracle In-Shower Treatment','Mon, Wed, Sat'],
+  ['dg-co','Dr. Groot Hair Thickening Conditioner','Every wash night'],
+  ['dg-se','Dr. Groot Roll-On Scalp Serum','After every wash'],
+  ['dg-dw','Dr. Groot Detox Water','Saturdays'],
+  ['dg-br','Dr. Groot scalp brush','Rinse and air-dry after use']]],
+ ['Styling',[
+  ['st-hp','Heat protectant spray','Every heat session'],
+  ['st-cl','Pacinos Matte Hair Clay','Pea-sized every morning'],
+  ['st-tx','Kristin Ess Dry Finish Texture Spray','Roots and crown'],
+  ['st-ds','COLAB Sheer + Invisible Dry Shampoo','Non-wash mornings and work touch-ups'],
+  ['st-mi','BeautifyBeauties mister','Plain water only'],
+  ['st-cp','Black-and-white button clips','Daily']]],
+ ['Body and shave',[
+  ['bd-bw','eos Vanilla Cashmere Body Wash','Neck down only'],
+  ['bd-sc','Silicone body scrubber','Hang to dry'],
+  ['bd-dv','Dove Brown Sugar Body Scrub','Shave nights'],
+  ['bd-cr','eos Vanilla Bliss Shave Cream','Body only'],
+  ['bd-bl','Flamingo refill blades','Swap every 5–7 shaves or if it tugs'],
+  ['bd-ob','Philips OneBlade blade','Swap about every 4 months']]],
+ ['Face and makeup',[
+  ['fc-ct','Cliganic XL Face Towels','One per wash'],
+  ['fc-cv','CeraVe Daily Moisturizing Lotion','Morning and night'],
+  ['fc-ps','Peach Slices Smoothing Solution','Non-shave nights'],
+  ['fc-mw','Garnier Micellar Water','Nightly makeup removal'],
+  ['fc-pc','e.l.f. Peach Color Corrector',''],
+  ['fc-cn','e.l.f. Concealer, Fair Beige',''],
+  ['fc-ms','e.l.f. Lash \u2019N Roll Mascara','Replace about every 3 months']]],
+ ['Not in your kit yet',[
+  ['nw-spf','Face sunscreen SPF 30+, fragrance-free','Every morning before makeup'],
+  ['nw-cl','Gentle face cleanser, fragrance-free','Keeps scented body wash off your face'],
+  ['nw-fa','Light flyaway serum (optional)','Tiny amount on top frizz'],
+  ['nw-el','Mini clear elastics (optional)','Low twin tails']]]
+];
+const newIds=new Set(P[4][1].map(x=>x[0]));
+const pst=id=>S.prod[id]||(id==='nw-spf'||id==='nw-cl'?'out':newIds.has(id)?'skip':'have');
+
+function renderProd(){
+ $('prods').innerHTML=P.map(g=>'<div class="pg"><h3>'+g[0]+'</h3>'+g[1].map(([id,n,note])=>{const v=pst(id),nw=newIds.has(id);return '<div class="pr"><b>'+n+'</b>'+(note?'<span class="pn">'+note+'</span>':'')+'<div class="seg" data-p="'+id+'">'+(nw?'<button data-v="out" class="out'+(v==='out'?' on':'')+'">Need it</button><button data-v="have" class="'+(v==='have'?'on':'')+'">Got it</button><button data-v="skip" class="'+(v==='skip'?'on':'')+'">Skip</button>':'<button data-v="have" class="'+(v==='have'?'on':'')+'">Have</button><button data-v="low" class="low'+(v==='low'?' on':'')+'">Low</button><button data-v="out" class="out'+(v==='out'?' on':'')+'">Out</button>')+'</div></div>'}).join('')+'</div>').join('');
+ const r=reorder();
+ $('reo').innerHTML=r.length?'<ul>'+r.map(x=>'<li>'+x[1]+' <span class="mute">('+x[0]+')</span></li>').join('')+'</ul>':'<p class="note">Nothing to buy. Mark items Low or Out as they run down.</p>';
+ $('copy').style.display=r.length?'':'none';
+}
+const reorder=()=>P.flatMap(g=>g[1]).filter(([id])=>pst(id)==='low'||pst(id)==='out').map(([id,n])=>[newIds.has(id)?'new':pst(id),n]);
+
+const F=[
+ ['Hair',[
+  ['Crown goes flat by midday',['Spray dry shampoo at the roots the night before so it soaks up oil overnight.','Blow-dry the crown up and forward, not down.','Put texture spray at the roots before the clay, not after.','Keep your hands out of it during the day.']],
+  ['Tips won\u2019t stay sharp or spiky',['Let your hair cool completely before the clay.','Use less clay, not more. Warm a pea-sized amount until it disappears, then twist tightly.','Iron the ends straight first so they have a clean point to twist.']],
+  ['Bangs won\u2019t sweep across the eye',['Blow-dry them in that direction while they\u2019re still damp.','Run the iron at a diagonal, angled toward the swept side.','Hold them with a button clip.']],
+  ['Roots look greasy or heavy',['Keep conditioner on the mid-lengths and ends.','Keep clay on the tips only, never at the scalp.','Spray dry shampoo from 6–8 in away and massage it in fully.','If it keeps happening, switch to Every day in Settings.']],
+  ['Frizz and flyaways on top',['Lower the iron temperature.','Finish the blow-dry on the cool setting.','A tiny drop of flyaway serum on top only.']],
+  ['White or gritty residue',['Wait the full 30–60 s and massage it in.','Spray less, from farther away.']],
+  ['Dry, crunchy or split ends',['Too much heat: heat protectant every time, iron around 300–350°F.','Make sure conditioner covers the ends.','Skip the iron one day a week if you can.']],
+  ['Itchy, flaky or sore scalp',['Brush gently, not hard.','Drop the treatment to 2 nights a week.','Rinse out dry shampoo fully on wash nights.','See a dermatologist if it lasts more than 2 weeks.']],
+  ['Bedhead dents in the morning',['Blow-dry 100% before bed.','Mist only the dent and blow-dry it with the nozzle pointed down the hair.']]]],
+ ['Skin',[
+  ['Razor bumps',['Use a fresh blade, light pressure, and shave with the direction of hair growth.','Use the OneBlade on bump-prone areas.','Peach Slices only on non-shave nights.']],
+  ['Stinging after shaving',['Skip the scrub that night.','Keep scented shave cream and body wash off the area.','CeraVe right after.']],
+  ['Bumps or redness on the face',['Keep scented products off your face and neck.','Try one new product at a time and patch-test it first.','Use a clean Cliganic cloth every time.']],
+  ['Dry or tight skin after showers',['Use warm, not hot, water.','CeraVe within 2 minutes while you\u2019re still damp.']],
+  ['Concealer creases or looks cakey',['Use a thinner layer.','Let the moisturizer and sunscreen sink in for a minute first.','Tap it in with a fingertip, don\u2019t rub.']],
+  ['Mascara smudges under the eyes',['Let each coat dry before blinking hard.','Keep the corrector and concealer thin under the eyes.']]]]
+];
+
+function renderFix(){
+ const q=$('q').value.trim().toLowerCase();
+ $('fixes').innerHTML=F.map(g=>{const it=g[1].filter(x=>!q||(x[0]+' '+x[1].join(' ')).toLowerCase().includes(q));return it.length?'<div class="fg"><h3>'+g[0]+'</h3>'+it.map(x=>'<details'+(q?' open':'')+'><summary>'+x[0]+'</summary><ul>'+x[1].map(l=>'<li>'+l+'</li>').join('')+'</ul></details>').join('')+'</div>':''}).join('')||'<p class="note">No matches. Try "flat", "bumps" or "frizz".</p>';
+}
+
+function tab(t){
+ S.tab=t;save();
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='v-'+t));
+ const today=t==='today';
+ $('day').hidden=!today;
+ $('ttl').textContent={today:greet(),week:'This week',prod:'Products',fix:'Fix it'}[t];
+ const nd=new Date();$('hsub').textContent=DN[nd.getDay()]+', '+MO[nd.getMonth()]+' '+nd.getDate()+' \u00b7 Poway';
+ $('live').hidden=!showLive();
+ if(!today)applyTheme(dayAt(0));
+ if(t==='week')renderWeek();if(t==='prod')renderProd();if(t==='fix')renderFix();if(today)renderToday();
+ window.scrollTo(0,0);
+}
+
+function bind(){
+ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
+ $('prev').onclick=()=>{off--;renderToday()};
+ $('next').onclick=()=>{off++;renderToday()};
+ $('v-today').addEventListener('click',e=>{
+  if(e.target.id==='gowork'){tab('week');$('settings').scrollIntoView();return}
+  const sh=e.target.closest('.sh');if(sh){const sc=sh.parentElement,k=dkey(dayAt(off))+sc.dataset.s;COL[k]=sc.classList.contains('closed');renderToday();return}
+  if(e.target.closest('#rfb,#gob')){loadLive(true);return}
+  const b=e.target.closest('.step');if(!b)return;
+  const k=dkey(dayAt(off)),id=b.dataset.id,on=!(S.checks[k]&&S.checks[k][id]);
+  if(on)JUST=id;
+  mut(()=>{const c=S.checks[k]||(S.checks[k]={});if(on)c[id]=1;else delete c[id];const keys=Object.keys(S.checks).sort();while(keys.length>21)delete S.checks[keys.shift()]},'days/'+k);
+  renderToday();
+ });
+ $('wk').addEventListener('click',e=>{const b=e.target.closest('.wd');if(!b)return;off=+b.dataset.o;tab('today')});
+ $('s-wash').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;mut(()=>{S.set.wash=v},'app/settings');renderWeek()});
+ const tog=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=+b.dataset.w,on=!S.set[key].includes(w);mut(()=>{const a=S.set[key].filter(x=>x!==w);if(on)a.push(w);S.set[key]=a},'app/settings');renderWeek()});
+ tog('s-shave','shave');tog('s-work','work');
+ $('s-bg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;mut(()=>{S.set.bg=v},'app/settings');if(v==='photos'&&!BG.length)$('bgnote').textContent='Add some pictures first.';renderWeek();applyTheme(dayAt(0))});
+ $('bgfile').addEventListener('change',e=>{addPics(e.target.files);e.target.value=''});
+ $('thumbs').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const it=BG.find(x=>x.id===b.dataset.del);if(!it)return;if(!canPics()){$('bgnote').textContent=picWhy();return}BG=BG.filter(x=>x!==it);URL.revokeObjectURL(it.url);renderWeek();applyTheme(dayAt(0));try{await idbReq('readwrite',s=>s.delete(it.id))}catch(e){}});
+ $('clr').onclick=()=>{const k=dkey(dayAt(0));mut(()=>{delete S.checks[k]},'days/'+k);$('clr').textContent='Cleared';setTimeout(()=>$('clr').textContent='Clear today\u2019s checkmarks',1500)};
+ $('prods').addEventListener('click',e=>{const b=e.target.closest('button');const sg=b&&b.closest('.seg');if(!sg)return;const id=sg.dataset.p,v=b.dataset.v;mut(()=>{S.prod[id]=v},'app/settings');renderProd()});
+ $('copy').onclick=async()=>{const t='Reorder list\n'+reorder().map(x=>'- '+x[1]).join('\n');try{await navigator.clipboard.writeText(t);$('copied').textContent=' Copied'}catch(e){$('copied').textContent=' Copy didn\u2019t work here. Select the list above instead.'}};
+ $('q').addEventListener('input',renderFix);
+
+}
+
+
+const LK='routine-live-v3';let LIVE={days:{},fc:{}},BUSY=false,LERR='';
+try{const r=JSON.parse(localStorage.getItem(LK)||'null');if(r&&r.days)LIVE={days:r.days||{},fc:r.fc||{}}}catch(e){}
+const saveLive=()=>{const ks=Object.keys(LIVE.days).sort();while(ks.length>21)delete LIVE.days[ks.shift()];const cutK=dkey(dayAt(-21));for(const k in LIVE.fc)if(k<cutK)delete LIVE.fc[k];try{localStorage.setItem(LK,JSON.stringify(LIVE))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const isN=v=>typeof v==='number'&&isFinite(v);
+const num=v=>isN(v)?Math.round(v):'\u2013';
+const clock=t=>new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const showLive=()=>S.tab==='today';
+const WMO=c=>!isN(c)?'':c===0?'Clear':c===1?'Mostly clear':c===2?'Partly cloudy':c===3?'Cloudy':c===45||c===48?'Foggy':c>=51&&c<=57?'Drizzle':c>=61&&c<=67?'Rain':c>=71&&c<=77?'Snow':c>=80&&c<=82?'Showers':c===85||c===86?'Snow showers':c>=95?'Thunderstorms':'';
+function hairTip(h,w,r){
+ if(isN(r)&&r>=50)return 'Rain is likely, so expect frizz and flattened layers. Use a little more clay on the tips and bring a hood.';
+ if(isN(w)&&w>=18)return 'It\u2019s windy, so your spikes will get pushed around. Use a bit more clay and finish with texture spray.';
+ if(isN(h)&&h>=70)return 'Humid air means more frizz and less hold. Go easy on the water mist, dry fully and finish with texture spray.';
+ if(isN(h)&&h<=30)return 'Dry air can cause static and flyaways. Use fewer flat-iron passes and a tiny bit of clay on top.';
+ return 'Mild and calm, so your flat-ironed layers and clay should hold well.';
+}
+function skinTip(uv,h){
+ if(!isN(uv))return '';
+ const dry=isN(h)&&h<=30?' The air is dry, so don\u2019t skip your moisturizer.':'';
+ if(uv>=8)return 'UV is very high. Wear SPF 30 or more and reapply if you\u2019re outside.'+dry;
+ if(uv>=3)return 'UV gets moderate to high today, so wear SPF 30 on your face and neck.'+dry;
+ return 'UV stays low today. Daily SPF is still a good habit.'+dry;
+}
+const tip=(wx,lab,txt)=>{if(!txt)return;const t=el('div','tip');t.append(el('b',null,lab),document.createTextNode(String(txt)));wx.append(t)};
+const foot=(wx,txt,btn)=>{const f=el('div','lf');f.style.gridColumn='1/-1';f.append(el('span',null,txt));if(btn){const r=el('button','rf',BUSY?'Updating\u2026':btn);r.id='rfb';r.disabled=BUSY;f.append(r)}wx.append(f)};
+const msg=(wx,title,txt,btn)=>{const b=el('div');b.style.gridColumn='1/-1';if(title)b.append(el('b',null,title));b.append(el('p','note',txt));if(btn){const g=el('button','go',BUSY?'Loading\u2026':btn);g.id='gob';g.disabled=BUSY;b.append(g)}wx.append(b)};
+const credit=wx=>{const p=el('p','cr');p.style.gridColumn='1/-1';const a=el('a',null,'Weather data by Open-Meteo.com');a.href='https://open-meteo.com/';a.target='_blank';a.rel='noopener';p.append(a);wx.append(p)};
+function drawNow(wx,W){
+ const big=isN(W.tempF)?W.tempF:isN(W.highF)?W.highF:null,hl=[];
+ if(isN(W.tempF)&&isN(W.highF))hl.push('High '+num(W.highF)+'\u00b0');else if(isN(W.highF))hl.push('Today\u2019s high');
+ if(isN(W.lowF))hl.push('Low '+num(W.lowF)+'\u00b0');
+ if(big!=null)wx.append(el('div','wt',num(big)+'\u00b0'));
+ const wc=el('div','wc');if(big==null)wc.style.gridColumn='1/-1';wc.append(el('b',null,String(W.condition||'Weather')),el('span',null,hl.join(' \u00b7 ')));wx.append(wc);
+ const st=[['Rain',W.rainChance,'%'],['Humidity',W.humidity,'%'],['Wind',W.windMph,' mph'],['UV',W.uv,'']].filter(x=>isN(x[1]));
+ if(st.length){const ws=el('div','ws');ws.style.gridTemplateColumns='repeat('+st.length+',minmax(0,1fr))';st.forEach(([a,v,u])=>{const d=el('div');d.append(el('small',null,a),el('b',null,num(v)+u));ws.append(d)});wx.append(ws)}
+ tip(wx,'Hair forecast: ',W.hairTip);tip(wx,'Skin: ',W.skinTip);
+}
+function drawFc(wx,F){
+ const ln=[];if(isN(F.highF))ln.push('High '+num(F.highF)+'\u00b0');if(isN(F.lowF))ln.push('Low '+num(F.lowF)+'\u00b0');if(isN(F.rainChance))ln.push('Rain '+num(F.rainChance)+'%');
+ if(isN(F.highF))wx.append(el('div','wt',num(F.highF)+'\u00b0'));
+ const wc=el('div','wc');if(!isN(F.highF))wc.style.gridColumn='1/-1';wc.append(el('b',null,String(F.condition||'Forecast')),el('span',null,ln.join(' \u00b7 ')));wx.append(wc);
+ tip(wx,'Hair forecast: ',F.hairTip);
+}
+function renderLive(){
+ const wx=$('wx'),d=dayAt(off),k=dkey(d),dn=DN[d.getDay()];
+ wx.textContent='';$('live').hidden=!showLive();
+ const shim=()=>wx.append(el('div','shim'),el('div','shim'),el('div','shim'));
+ if(off===0){
+  const sn=LIVE.days[k];
+  if(!sn){if(BUSY){shim();return}msg(wx,'Poway weather',LERR||'Tap to load today\u2019s weather and hair forecast.','Load weather');return}
+  drawNow(wx,sn.d.weather||{});foot(wx,LERR||'Updated '+ago(sn.t),'Refresh');credit(wx);return}
+ if(off>0){
+  const F=LIVE.fc[k];
+  if(F){drawFc(wx,F);foot(wx,dn+'\u2019s forecast \u00b7 saved '+ago(F.t),'Refresh');credit(wx);return}
+  if(off>6){msg(wx,dn+', '+MO[d.getMonth()]+' '+d.getDate(),'Forecasts only reach about 6 days ahead. Check back closer to the day.');return}
+  if(BUSY){shim();return}
+  msg(wx,'No forecast saved yet',LERR||'Load the weather to see '+dn+'\u2019s forecast.','Load forecast');return}
+ const sn=LIVE.days[k];
+ if(sn){drawNow(wx,sn.d.weather||{});foot(wx,'Saved '+dn+' at '+clock(sn.t));return}
+ const F=LIVE.fc[k];
+ if(F){drawFc(wx,F);foot(wx,'This was the forecast. The weather wasn\u2019t updated that day.');return}
+ msg(wx,null,'No weather was saved for this day. Days are saved when you open the app.');
+}
+const WURL='https://api.open-meteo.com/v1/forecast?latitude=32.9628&longitude=-117.0359&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FLos_Angeles&forecast_days=7';
+async function loadLive(force){
+ if(BUSY)return;
+ const tk=dkey(dayAt(0)),cur=LIVE.days[tk];
+ if(!force&&cur&&Date.now()-cur.t<36e5)return;
+ BUSY=true;LERR='';renderLive();
+ try{
+  const r=await fetch(WURL);if(!r.ok)throw new Error('http');
+  const j=await r.json(),c=j.current||{},dl=j.daily||{},hr=j.hourly||{},t=Date.now(),days=Array.isArray(dl.time)?dl.time:[];
+  const at=(a,i)=>Array.isArray(a)&&isN(a[i])?a[i]:null;
+  const hum=day=>{const v=[];(Array.isArray(hr.time)?hr.time:[]).forEach((s,i)=>{s=String(s);if(s.slice(0,10)===day){const h=+s.slice(11,13),x=at(hr.relative_humidity_2m,i);if(h>=8&&h<=20&&x!=null)v.push(x)}});return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+  const ti=days.indexOf(tk)<0?0:days.indexOf(tk);
+  if(!days.length)throw new Error('empty');
+  days.forEach((day,i)=>{
+   const hi=at(dl.temperature_2m_max,i),lo=at(dl.temperature_2m_min,i),rain=at(dl.precipitation_probability_max,i),uv=at(dl.uv_index_max,i),wmax=at(dl.wind_speed_10m_max,i),hm=hum(day),code=at(dl.weather_code,i);
+   if(i===ti){const h=isN(c.relative_humidity_2m)?c.relative_humidity_2m:hm,w=isN(c.wind_speed_10m)?c.wind_speed_10m:wmax;
+    LIVE.days[tk]={t,d:{weather:{tempF:isN(c.temperature_2m)?c.temperature_2m:null,condition:WMO(isN(c.weather_code)?c.weather_code:code),highF:hi,lowF:lo,rainChance:rain,humidity:h,windMph:w,uv,hairTip:hairTip(h,w,rain),skinTip:skinTip(uv,h)}}}}
+   else if(i>ti&&/^\d{4}-\d{2}-\d{2}$/.test(day))LIVE.fc[day]={t,condition:WMO(code),highF:hi,lowF:lo,rainChance:rain,hairTip:hairTip(hm,wmax,rain)};
+  });
+  saveLive();
+ }catch(e){LERR='Couldn\u2019t load the weather. Check your connection and try again.'}
+ BUSY=false;renderLive();
+}
+function mut(fn){fn();save()}
+function refresh(){
+ const t=S.tab;
+ if(t==='today'){$('ttl').textContent=greet();renderToday()}else{applyTheme(dayAt(0));if(t==='week')renderWeek();if(t==='prod')renderProd()}
+ const nd=new Date();$('hsub').textContent=DN[nd.getDay()]+', '+MO[nd.getMonth()]+' '+nd.getDate()+' \u00b7 Poway';
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;refresh();loadLive(false)});
+
+function start(){
+ load();bind();loadPics();tab('today');loadLive(false);
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+}
+start();
+}
+</script>
+</body>
+</html>
