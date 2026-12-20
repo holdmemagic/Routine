@@ -72,6 +72,38 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 .cd.full{background:var(--pink);color:var(--deep)}
 .cd.now{box-shadow:0 0 0 2px var(--ink)}
 .cd.fut{opacity:.4}
+.cd.skip{border:1px dashed var(--mute);color:var(--mute)}
+.skrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.skb{min-height:36px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:13px;font-weight:800;color:var(--rose)}
+.stats{margin-top:20px}.stats h2{font-size:20px}.stats h3{font-size:15px;color:var(--pink);margin:16px 0 8px}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.sg div{background:var(--card2);border-radius:14px;padding:10px 12px}
+.sg b{display:block;font:900 26px/1.1 "Zen Maru Gothic",Nunito,sans-serif}.sg small{font-size:13px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:112px}
+.bar i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:var(--pink);min-height:3px}
+.bar.sk i{background:none;border:1px dashed var(--mute)}
+.bar small{font-size:12px;color:var(--mute);font-weight:700}
+.mr{margin-bottom:10px}.mr b{font-size:14px}.mr small{float:right;color:var(--mute);font-size:13px}
+.trk{height:8px;border-radius:99px;background:var(--card2);margin-top:4px;overflow:hidden;clear:both}.trk i{display:block;height:100%;background:var(--pink);border-radius:99px}
+.edtop{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:flex;gap:10px;align-items:center;padding:10px 0;background:var(--bg)}
+.edtop .note{flex:1;margin:0}.edtop .go{margin:0;flex:none}
+.eh{font-size:22px;margin:18px 0 4px}
+.eg{margin-top:12px}.eg h3{font-size:15px;color:var(--pink);margin:0 0 6px 2px}
+.er{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:8px}
+.er.offr .et{opacity:.45}
+.et{flex:1}.et b{display:block;font-size:15px;line-height:1.25}.et small{font-size:12px;color:var(--mute)}
+.tg{flex:none;width:48px;height:32px;border-radius:99px;border:1px solid var(--line);background:var(--card2);position:relative;padding:0}
+.tg i{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:left .15s}
+.tg.on{background:var(--pink);border-color:var(--pink)}.tg.on i{left:20px;background:var(--deep)}
+.ib{flex:none;width:38px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;padding:0}
+.ib:disabled{opacity:.3}
+.ib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.addst{width:100%;min-height:44px;border-radius:14px;border:1px dashed var(--line);background:none;color:var(--rose);font-weight:800}
+.ef{background:var(--card);border:1px solid var(--pink);border-radius:16px;padding:4px 12px 12px;margin-bottom:8px}
+.ef label{display:block;font-weight:800;font-size:14px;margin-top:10px}
+.ef input,.ef select{display:block;width:100%;min-height:46px;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:16px Nunito,system-ui,sans-serif;padding:0 12px}
+.ef .seg{margin-top:12px}.ef .seg button[type=submit]{background:var(--pink);color:var(--deep);border-color:var(--pink)}
 .row label.lbtn,.lbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;margin:0}
 .seg button:disabled{opacity:.5}
 .look[hidden]{display:none}
@@ -92,6 +124,7 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 <div class="prog"><i id="pbar"></i></div>
 <div class="prow"><div class="ptxt" id="ptxt"></div><div class="streak" id="streak"></div></div>
 <div class="look"><i></i><span id="look"></span></div>
+<div class="skrow"><button class="skb" id="skipb">Skip this day</button><span class="ptxt" id="skipnote"></span></div>
 </div>
 </div>
 </header>
@@ -159,6 +192,7 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 </div>
 <div id="secs"></div>
 <p class="note" id="worknote"></p>
+<button class="ghost" id="goedit2">Edit steps</button>
 </section>
 
 <style>
@@ -192,6 +226,14 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 <div class="cg" id="cg"></div>
 <p class="note" id="cnote"></p>
 </div>
+<div class="stats card">
+<h2>Stats</h2>
+<div class="sg" id="sgrid"></div>
+<h3>Last 7 days</h3>
+<div class="bars" id="bars"></div>
+<h3>Steps you miss most</h3>
+<div id="missed"></div>
+</div>
 </section>
 
 <style>
@@ -214,6 +256,7 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 <div class="set card" id="settings">
 <h2>Settings</h2>
 <p class="note">Everything is saved on this phone. Deleting the app icon or clearing Safari website data erases it.</p>
+<div class="row"><span class="lb">Routine</span><button class="lbtn" id="goedit">Edit steps</button><p class="note">Rename, turn off, reorder or add steps.</p></div>
 <div class="row"><span class="lb">Wash schedule</span><div class="seg" id="s-wash"><button data-v="eod">Every other day</button><button data-v="daily">Every day</button></div><p class="note">Every other day: wash Mon, Wed, Sat with dry shampoo in between. Treatment stays Mon, Wed, Sat either way.</p></div>
 <div class="row"><span class="lb">Shave and scrub nights</span><div class="seg days" id="s-shave"></div><p class="note">Pick 2 or 3. Peach Slices goes on the other nights.</p></div>
 <div class="row"><span class="lb">Work days</span><div class="seg days" id="s-work"></div></div>
@@ -227,6 +270,11 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 <p class="note">A backup is one file with your checkmarks, history, settings and pictures. Keep it in Files or iCloud Drive.</p></div>
 <button class="ghost" id="clr">Clear today's checkmarks</button>
 </div>
+</section>
+
+<section class="view" id="v-edit">
+<div class="edtop"><p class="note">Turn steps off, rename them, change the order or add your own.</p><button class="go" id="eddone">Done</button></div>
+<div id="edlist"></div>
 </section>
 
 <section class="view" id="v-prod">
@@ -368,70 +416,85 @@ function applyTheme(d){
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.bg2;
 }
 
-const s=(id,t,d,tag,tm)=>({id,t,d,tag,tm});
-
-function morning(w){
- const washed=isWash((w+6)%7);
- const hair=washed?[
-  s('m-mist','Mist hair lightly','BeautifyBeauties mister, plain water, just enough to reset bedhead.'),
-  s('m-prot','Heat protectant','Spray through the lengths and the bangs.'),
-  s('m-dry','Blow-dry for lift','Crown up and forward with your fingers. Bangs toward the swept side.')
- ]:[
-  s('m-ds','Dry shampoo at the roots','COLAB, 6–8 in away. Crown and part.'),
-  s('m-ds2','Wait 30–60 s, then massage in','Fingertips at the roots for volume.',null,45),
-  s('m-mist2','Mist only the dented spots','Skip if your hair held its shape overnight.'),
-  s('m-prot2','Heat protectant','Lengths and bangs.'),
-  s('m-dry2','Quick blow-dry','Just the misted spots and the crown, not a full dry.')
- ];
- const style=[
-  s('m-iron','Flat iron, about 300–350°F','Bangs diagonal across one eye with straight, pointed tips. Crown and back layers flicked out and up.'),
-  s('m-cool','Let it cool completely','Touching warm hair flattens it.',null,60),
-  s('m-tex','Texture spray at the roots and crown','Kristin Ess Dry Finish, a light mist.'),
-  s('m-clay','Clay on the tips','Pea-sized Pacinos, warmed between fingertips. Pinch and twist into sharp pieces.'),
-  s('m-clip',isWork(w)?'Clip the bangs to the side for work':'Button clips on the swept side',isWork(w)?'Keep your eyes clear for box cutters and ladders. Unclip after the shift.':'One or two black-and-white clips.')
- ];
- const face=[
-  s('m-face','Rinse face with lukewarm water','A gentle cleanser if you have one. Pat dry with a Cliganic cloth.'),
-  s('m-cera','CeraVe Daily Moisturizing Lotion','Face and neck.'),
-  s('m-spf','Sunscreen SPF 30+','Fragrance-free, before makeup.','not in your kit yet'),
-  s('m-corr','Peach color corrector','e.l.f., under the eyes and on any dark spots.'),
-  s('m-conc','Concealer (Fair Beige)','Tap in with a fingertip, thin layer.'),
-  s('m-masc','Lash \u2019N Roll mascara','Let it dry before blinking hard.')
- ];
- const g=[['Hair: '+(washed?'after a wash night':'dry-shampoo morning'),hair],['Style',style],['Face',face]];
- if(isWork(w))g.push(['Work bag',[s('m-bag','Pack your touch-up kit','Travel dry shampoo, small clay tin, bobby pins, comb.')]]);
- return g;
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OBJ=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const COND={
+ always:['Every day',w=>true],
+ afterwash:['Mornings after a wash',w=>isWash((w+6)%7)],
+ dryshampoo:['Dry-shampoo mornings',w=>!isWash((w+6)%7)],
+ wash:['Wash nights',w=>isWash(w)],
+ nowash:['Non-wash nights',w=>!isWash(w)],
+ treat:['Treatment nights',w=>isWash(w)&&isTreat(w)],
+ shave:['Shave nights',w=>isShave(w)],
+ noshave:['Non-shave nights',w=>!isShave(w)],
+ work:['Work days',w=>isWork(w)],
+ off:['Days off',w=>!isWork(w)],
+ frirnse:['Fridays without a wash',w=>w===5&&!isWash(w)],
+ d1:['Mondays',w=>w===1],d2:['Tuesdays',w=>w===2],d3:['Wednesdays',w=>w===3],d4:['Thursdays',w=>w===4],d5:['Fridays',w=>w===5],d6:['Saturdays',w=>w===6],d0:['Sundays',w=>w===0]
+};
+const WHEN=['always','afterwash','dryshampoo','wash','nowash','treat','shave','noshave','work','off','d1','d2','d3','d4','d5','d6','d0'];
+const GROUPS={m:['Hair','Style','Face','Work bag'],n:['Before the shower','Hair','Body','After the shower']};
+const c=(id,sec,g,when,t,d,tm,tag)=>({id,sec,g,when,t,d,tm:tm||0,tag});
+const CAT=[
+ c('m-mist','m','Hair','afterwash','Mist hair lightly','BeautifyBeauties mister, plain water, just enough to reset bedhead.'),
+ c('m-prot','m','Hair','afterwash','Heat protectant','Spray through the lengths and the bangs.'),
+ c('m-dry','m','Hair','afterwash','Blow-dry for lift','Crown up and forward with your fingers. Bangs toward the swept side.'),
+ c('m-ds','m','Hair','dryshampoo','Dry shampoo at the roots','COLAB, 6–8 in away. Crown and part.'),
+ c('m-ds2','m','Hair','dryshampoo','Wait 30–60 s, then massage in','Fingertips at the roots for volume.',45),
+ c('m-mist2','m','Hair','dryshampoo','Mist only the dented spots','Skip if your hair held its shape overnight.'),
+ c('m-prot2','m','Hair','dryshampoo','Heat protectant','Lengths and bangs.'),
+ c('m-dry2','m','Hair','dryshampoo','Quick blow-dry','Just the misted spots and the crown, not a full dry.'),
+ c('m-iron','m','Style','always','Flat iron, about 300–350°F','Bangs diagonal across one eye with straight, pointed tips. Crown and back layers flicked out and up.'),
+ c('m-cool','m','Style','always','Let it cool completely','Touching warm hair flattens it.',60),
+ c('m-tex','m','Style','always','Texture spray at the roots and crown','Kristin Ess Dry Finish, a light mist.'),
+ c('m-clay','m','Style','always','Clay on the tips','Pea-sized Pacinos, warmed between fingertips. Pinch and twist into sharp pieces.'),
+ c('m-clip','m','Style','off','Button clips on the swept side','One or two black-and-white clips.'),
+ c('m-clipw','m','Style','work','Clip the bangs to the side for work','Keep your eyes clear for box cutters and ladders. Unclip after the shift.'),
+ c('m-face','m','Face','always','Rinse face with lukewarm water','A gentle cleanser if you have one. Pat dry with a Cliganic cloth.'),
+ c('m-cera','m','Face','always','CeraVe Daily Moisturizing Lotion','Face and neck.'),
+ c('m-spf','m','Face','always','Sunscreen SPF 30+','Fragrance-free, before makeup.',0,'not in your kit yet'),
+ c('m-corr','m','Face','always','Peach color corrector','e.l.f., under the eyes and on any dark spots.'),
+ c('m-conc','m','Face','always','Concealer (Fair Beige)','Tap in with a fingertip, thin layer.'),
+ c('m-masc','m','Face','always','Lash \u2019N Roll mascara','Let it dry before blinking hard.'),
+ c('m-bag','m','Work bag','work','Pack your touch-up kit','Travel dry shampoo, small clay tin, bobby pins, comb.'),
+ c('n-mk','n','Before the shower','always','Take off makeup','Garnier micellar water on a Cliganic cloth.'),
+ c('n-detox','n','Hair','d6','Detox Water on the scalp','First, before shampoo. Follow the label.'),
+ c('n-sh','n','Hair','wash','Shampoo, one lather','Purple brush in gentle circles for 30–60 s. Rinse.',60),
+ c('n-tr','n','Hair','treat','Miracle In-Shower Treatment','Massage a small amount into your scalp until creamy. Rinse well.'),
+ c('n-co','n','Hair','wash','Conditioner on mid-lengths and ends','Rinse, then clip your hair up while you wash your body.'),
+ c('n-cap','n','Hair','nowash','Keep hair dry','Clip it up or wear a shower cap.'),
+ c('n-rinse','n','Hair','frirnse','Optional: water rinse','Only if it feels greasy after work. Conditioner on the ends only, then blow-dry.'),
+ c('n-body','n','Body','always','eos Vanilla Cashmere body wash','Silicone scrubber, neck to toe. Warm, not hot, water. Keep it off your face.'),
+ c('n-scrub','n','Body','shave','Dove sugar scrub','Arms, legs, chest, stomach. Never face or neck. Rinse.'),
+ c('n-shave','n','Body','shave','eos shave cream and a fresh Flamingo blade','Light pressure, rinse every 2–3 strokes.'),
+ c('n-one','n','Body','shave','OneBlade on face, neck and bikini line','No scented cream on these areas.'),
+ c('n-fw','n','Body','always','Face: lukewarm water','Or a gentle fragrance-free cleanser.'),
+ c('n-pat','n','After the shower','always','Pat dry','Clean towel for your body, Cliganic cloth for your face.'),
+ c('n-peach','n','After the shower','noshave','Peach Slices Smoothing Solution','Only on bump-prone spots. Skip on shave nights.'),
+ c('n-cv','n','After the shower','always','CeraVe head to toe within 2 min','While your skin is still a little damp.'),
+ c('n-ser','n','After the shower','wash','Scalp serum','Roll onto your scalp and hairline. Leave it in. Wash your hands.'),
+ c('n-bd','n','After the shower','wash','Blow-dry 100% before bed','Roots lifted. Never sleep on damp hair.')
+];
+const okCustom=x=>x&&typeof x==='object'&&typeof x.id==='string'&&/^c-[a-z0-9]+$/.test(x.id)&&GROUPS[x.sec]&&GROUPS[x.sec].includes(x.g)&&WHEN.includes(x.when)&&typeof x.t==='string'&&x.t;
+function ED(){
+ const e=S.edit=OBJ(S.edit);e.hide=OBJ(e.hide);e.text=OBJ(e.text);e.order=OBJ(e.order);
+ e.custom=(Array.isArray(e.custom)?e.custom:[]).filter(okCustom);
+ return e;
 }
-
-function night(w){
- const wash=isWash(w);
- const pre=[s('n-mk','Take off makeup','Garnier micellar water on a Cliganic cloth.')];
- const hair=[];
- if(isDetox(w))hair.push(s('n-detox','Detox Water on the scalp','First, before shampoo. Follow the label.'));
- if(wash){
-  hair.push(s('n-sh','Shampoo, one lather','Purple brush in gentle circles for 30–60 s. Rinse.',null,60));
-  if(isTreat(w))hair.push(s('n-tr','Miracle In-Shower Treatment','Massage a small amount into your scalp until creamy. Rinse well.'));
-  hair.push(s('n-co','Conditioner on mid-lengths and ends','Rinse, then clip your hair up while you wash your body.'));
- }else{
-  hair.push(s('n-cap','Keep hair dry','Clip it up or wear a shower cap.'));
-  if(w===5&&S.set.wash==='eod')hair.push(s('n-rinse','Optional: water rinse','Only if it feels greasy after work. Conditioner on the ends only, then blow-dry.'));
- }
- const body=[s('n-body','eos Vanilla Cashmere body wash','Silicone scrubber, neck to toe. Warm, not hot, water. Keep it off your face.')];
- if(isShave(w)){
-  body.push(s('n-scrub','Dove sugar scrub','Arms, legs, chest, stomach. Never face or neck. Rinse.'));
-  body.push(s('n-shave','eos shave cream and a fresh Flamingo blade','Light pressure, rinse every 2–3 strokes.'));
-  body.push(s('n-one','OneBlade on face, neck and bikini line','No scented cream on these areas.'));
- }
- body.push(s('n-fw','Face: lukewarm water','Or a gentle fragrance-free cleanser.'));
- const after=[s('n-pat','Pat dry','Clean towel for your body, Cliganic cloth for your face.')];
- if(!isShave(w))after.push(s('n-peach','Peach Slices Smoothing Solution','Only on bump-prone spots. Skip on shave nights.'));
- after.push(s('n-cv','CeraVe head to toe within 2 min','While your skin is still a little damp.'));
- if(wash){
-  after.push(s('n-ser','Scalp serum','Roll onto your scalp and hairline. Leave it in. Wash your hands.'));
-  after.push(s('n-bd','Blow-dry 100% before bed','Roots lifted. Never sleep on damp hair.'));
- }
- return [['Before the shower',pre],['Hair',hair],['Body',body],['After the shower',after]];
+const tmOf=v=>{v=Math.round(+v);return v>0&&v<=3600?v:0};
+function stepOf(x){const o=ED().text[x.id];if(!o||typeof o!=='object')return {...x,d:String(x.d||''),tm:tmOf(x.tm)};return {...x,t:typeof o.t==='string'&&o.t?o.t:x.t,d:typeof o.d==='string'?o.d:String(x.d||''),tm:o.tm!=null?tmOf(o.tm):tmOf(x.tm)}}
+function allSteps(sec,g){
+ const e=ED(),list=[...CAT,...e.custom].filter(x=>x.sec===sec&&x.g===g),ord=e.order[sec+'|'+g];
+ if(Array.isArray(ord)){const pos=id=>{const i=ord.indexOf(id);return i<0?1e6:i};list.sort((a,b)=>pos(a.id)-pos(b.id))}
+ return list;
 }
+function dayGroups(sec,w){
+ const e=ED(),out=[];
+ GROUPS[sec].forEach(g=>{const st=allSteps(sec,g).filter(x=>!e.hide[x.id]&&COND[x.when][1](w)).map(stepOf);
+  if(st.length)out.push([sec==='m'&&g==='Hair'?'Hair: '+(isWash((w+6)%7)?'after a wash night':'dry-shampoo morning'):g,st])});
+ return out;
+}
+const morning=w=>dayGroups('m',w),night=w=>dayGroups('n',w);
 
 const flat=gs=>gs.flatMap(g=>g[1]);
 const COL={};let JUST=null;
@@ -448,10 +511,12 @@ function renderToday(){
  if(isTreat(w)&&isWash(w))ch.push('Treatment');
  if(isShave(w))ch.push('Shave night');
  if(isWork(w))ch.push('Work day');
+ if(isSkip(k))ch.unshift('Skipped');
+ $('skipb').textContent=isSkip(k)?'Undo skip':'Skip this day';$('skipnote').textContent=isSkip(k)?'It won\u2019t break your streak.':'';
  $('dchips').innerHTML=ch.map((x,i)=>'<span class="chip'+(i===0?' on':'')+'">'+x+'</span>').join('');
  const m=morning(w),n=night(w);
  const now=new Date(),eve=off===0?now.getHours()>=14:false;
- const draw=(gs,pre)=>gs.map(g=>'<div class="grp"><h3>'+g[0]+'</h3>'+g[1].map(x=>{const id=pre+x.id;return '<button class="step'+(c[id]?' done':'')+'" data-id="'+id+'" aria-pressed="'+(!!c[id])+'"><span class="box"></span><span><span class="st">'+x.t+'</span>'+(x.tag?'<span class="tag">'+x.tag+'</span>':'')+'<span class="sd">'+x.d+'</span>'+(x.tm&&!c[id]&&off===0?'<span class="tm'+(TM&&TM.id===id?' run':'')+'" data-tm="'+x.tm+'" data-for="'+id+'">'+tmLabel(id,x.tm)+'</span>':'')+'</span></button>'}).join('')+'</div>').join('');
+ const draw=(gs,pre)=>gs.map(g=>'<div class="grp"><h3>'+esc(g[0])+'</h3>'+g[1].map(x=>{const id=pre+x.id;return '<button class="step'+(c[id]?' done':'')+'" data-id="'+id+'" aria-pressed="'+(!!c[id])+'"><span class="box"></span><span><span class="st">'+esc(x.t)+'</span>'+(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+'<span class="sd">'+esc(x.d)+'</span>'+(x.tm&&!c[id]&&off===0?'<span class="tm'+(TM&&TM.id===id?' run':'')+'" data-tm="'+x.tm+'" data-for="'+id+'">'+tmLabel(id,x.tm)+'</span>':'')+'</span></button>'}).join('')+'</div>').join('');
  const cnt=gs=>{const a=flat(gs);return [a.filter(x=>c[x.id]).length,a.length]};
  const secs=[['m','Morning',isWash((w+6)%7)?'after a wash night':'dry-shampoo morning',m],['n','Tonight',isWash(w)?(isTreat(w)?'wash and treatment':'wash night'):'body only',n]];
  if(eve)secs.reverse();
@@ -483,7 +548,7 @@ function renderWeek(){
  document.querySelectorAll('#s-bg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.set.bg||'themes')));
  const ci=BG.length?picIdx(dayAt(0)):-1;
  $('thumbs').innerHTML=BG.map((b,i)=>'<div class="th'+(i===ci&&usePics()?' cur':'')+'"><img alt="Background '+(i+1)+'" src="'+bgUrl(b)+'"><button data-del="'+b.id+'" aria-label="Remove picture '+(i+1)+'">\u00d7</button></div>').join('');
- renderCal();
+ renderCal();renderStats();
  if(S.tab==='set'){clearTimeout(BKT);BKT=setTimeout(prepBackup,300)}
 }
 
@@ -560,16 +625,17 @@ function renderFix(){
 }
 
 function tab(t){
+ if(t==='edit'&&S.tab!=='edit')PREV=S.tab;
  S.tab=t;save();
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id==='v-'+t));
  const today=t==='today';
  $('day').hidden=!today;
- $('ttl').textContent={today:greet(),week:'This week',prod:'Products',fix:'Fix it',set:'Settings'}[t];
+ $('ttl').textContent={today:greet(),week:'This week',prod:'Products',fix:'Fix it',set:'Settings',edit:'Edit routine'}[t];
  const nd=new Date();$('hsub').textContent=DN[nd.getDay()]+', '+MO[nd.getMonth()]+' '+nd.getDate()+' \u00b7 Poway';
  $('live').hidden=!showLive();
  if(!today)applyTheme(dayAt(0));
- if(t==='week'||t==='set')renderWeek();if(t==='prod')renderProd();if(t==='fix')renderFix();if(today)renderToday();
+ if(t==='week'||t==='set')renderWeek();if(t==='prod')renderProd();if(t==='fix')renderFix();if(t==='edit')renderEdit();if(today)renderToday();
  window.scrollTo(0,0);
 }
 
@@ -717,15 +783,21 @@ function setCheck(k,id,on){
  mut(()=>{const c=S.checks[k]||(S.checks[k]={});if(on)c[id]=1;else delete c[id];const keys=Object.keys(S.checks).sort();while(keys.length>21)delete S.checks[keys.shift()];recHist(k)});
 }
 const dayOk=k=>{const x=(S.hist||{})[k];return Array.isArray(x)&&x[1]>0&&x[0]/x[1]>=.8};
-function streak(){let n=0,o=dayOk(dkey(dayAt(0)))?0:-1;while(dayOk(dkey(dayAt(o)))){n++;o--}return n}
-function bestStreak(){let best=0,run=0,prev=null;Object.keys(S.hist||{}).filter(dayOk).sort().forEach(k=>{const d=kDate(k);run=prev&&Math.round((d-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=d});return best}
+const isSkip=k=>!!(S.skip&&S.skip[k]);
+function streak(){const t=dkey(dayAt(0));let n=0,o=dayOk(t)||isSkip(t)?0:-1;for(let i=0;i<400;i++,o--){const k=dkey(dayAt(o));if(dayOk(k))n++;else if(!isSkip(k))break}return n}
+function bestStreak(){
+ const ks=[...Object.keys(S.hist||{}).filter(dayOk),...Object.keys(S.skip||{})].filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();if(!ks.length)return 0;
+ let best=0,run=0,d=kDate(ks[0]);const end=dayAt(0);
+ for(let i=0;d<=end&&i<800;i++,d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12)){const k=dkey(d);if(dayOk(k)){run++;best=Math.max(best,run)}else if(!isSkip(k))run=0}
+ return best;
+}
 let CM=0;
 function renderCal(){
  const now=new Date(),first=new Date(now.getFullYear(),now.getMonth()+CM,1,12),y=first.getFullYear(),m=first.getMonth(),n=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7,tk=dkey(dayAt(0));
  $('cttl').textContent=MONTHS[m]+' '+y;
  let out=['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(lead),full=0;
- for(let d=1;d<=n;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),part=Array.isArray((S.hist||{})[k]),ok=dayOk(k);if(ok)full++;
-  out+='<button class="cd'+(ok?' full':part?' part':'')+(k===tk?' now':'')+(k>tk?' fut':'')+'" data-k="'+k+'" aria-label="'+MO[m]+' '+d+(ok?', done':part?', partly done':'')+'">'+d+'</button>'}
+ for(let d=1;d<=n;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),part=Array.isArray((S.hist||{})[k]),ok=dayOk(k),sk=isSkip(k)&&!ok;if(ok)full++;
+  out+='<button class="cd'+(ok?' full':sk?' skip':part?' part':'')+(k===tk?' now':'')+(k>tk?' fut':'')+'" data-k="'+k+'" aria-label="'+MO[m]+' '+d+(ok?', done':sk?', skipped':part?', partly done':'')+'">'+d+'</button>'}
  $('cg').innerHTML=out;
  $('cnote').textContent=full+(full===1?' day':' days')+' done this month \u00b7 best streak '+bestStreak()+'. A day counts once 80% of its steps are ticked.';
  $('cnext').disabled=CM>=0;
@@ -750,7 +822,7 @@ const unb64=str=>{const s=atob(str),u=new Uint8Array(s.length);for(let i=0;i<s.l
 function bkNote(m){$('bknote').textContent=m||(S.lastBackup?'Last backup: '+fmtDate(S.lastBackup)+'.':'No backup saved yet.');$('bksave').disabled=!BK;$('bksave').textContent=BK?'Save a backup':'Preparing\u2026'}
 async function prepBackup(){
  try{const pics=IDB?await idbReq('readonly',s=>s.getAll()):[];
-  const data={app:'routine-backup',v:1,t:Date.now(),S:{set:S.set,prod:S.prod,checks:S.checks,hist:S.hist||{}},LIVE,pics:pics.filter(x=>x&&x.buf).map(x=>({id:x.id,pal:x.pal,t:x.t,b64:b64(x.buf)}))};
+  const data={app:'routine-backup',v:1,t:Date.now(),S:{set:S.set,prod:S.prod,checks:S.checks,hist:S.hist||{},skip:S.skip||{},edit:ED()},LIVE,pics:pics.filter(x=>x&&x.buf).map(x=>({id:x.id,pal:x.pal,t:x.t,b64:b64(x.buf)}))};
   BK=new File([JSON.stringify(data)],'routine-backup-'+dkey(new Date())+'.json',{type:'application/json'});
  }catch(e){BK=null}
  bkNote();
@@ -769,7 +841,7 @@ async function restoreBackup(file){
  if(!d||d.app!=='routine-backup'||!d.S||typeof d.S!=='object'){bkNote('That file isn\u2019t a routine backup.');return}
  if(!window.confirm('Replace everything in this app with the backup from '+fmtDate(+d.t||Date.now())+'?'))return;
  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},days=(a,def)=>Array.isArray(a)?a.filter(x=>Number.isInteger(x)&&x>=0&&x<=6):def,st=obj(d.S.set);
- mut(()=>{S.set={wash:st.wash==='daily'?'daily':'eod',shave:days(st.shave,[1,4]),work:days(st.work,[]),bg:st.bg==='photos'?'photos':'themes'};S.prod=obj(d.S.prod);S.checks=obj(d.S.checks);S.hist=obj(d.S.hist);S.lastBackup=+d.t||Date.now()});
+ mut(()=>{S.set={wash:st.wash==='daily'?'daily':'eod',shave:days(st.shave,[1,4]),work:days(st.work,[]),bg:st.bg==='photos'?'photos':'themes'};S.prod=obj(d.S.prod);S.checks=obj(d.S.checks);S.hist=obj(d.S.hist);S.skip=obj(d.S.skip);S.edit=obj(d.S.edit);ED();S.lastBackup=+d.t||Date.now()});
  if(d.LIVE&&typeof d.LIVE==='object'){LIVE={days:obj(d.LIVE.days),fc:obj(d.LIVE.fc)};saveLive()}
  if(IDB&&Array.isArray(d.pics)){
   try{await idbReq('readwrite',s=>s.clear());for(const x of d.pics){if(x&&typeof x.b64==='string'&&x.pal&&typeof x.pal==='object')await idbReq('readwrite',s=>s.put({id:String(x.id),buf:unb64(x.b64),type:'image/jpeg',pal:x.pal,t:+x.t||Date.now()}))}}catch(e){}
@@ -778,9 +850,85 @@ async function restoreBackup(file){
  renderWeek();await prepBackup();bkNote('Backup restored.');
 }
 
+function pctOver(nDays){
+ const first=Object.keys(S.hist||{}).sort()[0];if(!first)return null;
+ let done=0,tot=0;
+ for(let o=0;o>-nDays;o--){const d=dayAt(o),k=dkey(d);if(k<first)break;if(isSkip(k))continue;if(o===0&&!dayOk(k))continue;
+  const x=S.hist[k];if(Array.isArray(x)){done+=x[0];tot+=x[1]}else tot+=flat(morning(d.getDay())).length+flat(night(d.getDay())).length}
+ return tot?Math.round(done/tot*100):null;
+}
+function renderStats(){
+ const p7=pctOver(7),p30=pctOver(30),sk=streak(),tiles=[[sk,'Current streak'],[bestStreak(),'Best streak'],[p7==null?'\u2013':p7+'%','Steps done, last 7 days'],[p30==null?'\u2013':p30+'%','Steps done, last 30 days']];
+ $('sgrid').innerHTML=tiles.map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
+ let bars='';
+ for(let o=-6;o<=0;o++){const d=dayAt(o),k=dkey(d),x=(S.hist||{})[k],sk2=isSkip(k)&&!dayOk(k),r=Array.isArray(x)&&x[1]?x[0]/x[1]:0;
+  bars+='<div class="bar'+(sk2?' sk':'')+'" title="'+(sk2?'Skipped':Math.round(r*100)+'%')+'"><i style="height:'+(sk2?86:Math.round(r*86))+'px"></i><small>'+DS[d.getDay()][0]+DS[d.getDay()][1]+'</small></div>'}
+ $('bars').innerHTML=bars;
+ const first=Object.keys(S.hist||{}).sort()[0],sched={},did={},name={};let nd=0;
+ if(first)for(let o=-1;o>=-21;o--){const d=dayAt(o),k=dkey(d);if(k<first)break;if(isSkip(k))continue;nd++;const ck=S.checks[k]||{};
+  [...flat(morning(d.getDay())),...flat(night(d.getDay()))].forEach(x=>{if(x.id==='n-rinse'||(x.at&&k<dkey(new Date(x.at))))return;sched[x.id]=(sched[x.id]||0)+1;name[x.id]=x.t;if(ck[x.id])did[x.id]=(did[x.id]||0)+1})}
+ const rows=Object.keys(sched).map(id=>({id,n:sched[id],miss:sched[id]-(did[id]||0)})).filter(x=>x.miss>0&&x.n>=2).sort((a,b)=>b.miss/b.n-a.miss/a.n||b.miss-a.miss).slice(0,3);
+ $('missed').innerHTML=nd<2?'<p class="note">This fills in after a couple of days of use.</p>':rows.length?rows.map(x=>'<div class="mr"><b>'+esc(name[x.id])+'</b><small>missed '+x.miss+' of '+x.n+'</small><div class="trk"><i style="width:'+Math.round(x.miss/x.n*100)+'%"></i></div></div>').join(''):'<p class="note">Nothing missed in the last '+nd+' days.</p>';
+}
+let EDIT=null,PREV='today';
+const IC={up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13 7l4 4"/></svg>'};
+function editForm(s,sec,g,cust){
+ const e=ED();
+ return '<form class="ef" data-id="'+(s?esc(s.id):'')+'" data-g="'+sec+'|'+esc(g)+'"><label>Step<input id="ef-t" maxlength="80" required value="'+esc(s?s.t:'')+'"></label><label>Note<input id="ef-d" maxlength="160" value="'+esc(s?s.d:'')+'"></label>'+
+  (cust?'<label>Show on<select id="ef-w">'+WHEN.map(k=>'<option value="'+k+'"'+((s?s.when:'always')===k?' selected':'')+'>'+COND[k][0]+'</option>').join('')+'</select></label>':'<p class="note">Shows on: '+COND[s.when][0]+'</p>')+
+  '<label>Timer in seconds (optional)<input id="ef-tm" type="number" inputmode="numeric" min="0" max="3600" value="'+(s&&s.tm?s.tm:'')+'"></label>'+
+  '<div class="seg"><button type="submit">Save</button><button type="button" data-act="cancel">Cancel</button>'+(s&&cust?'<button type="button" data-act="del" data-id="'+esc(s.id)+'">Delete</button>':'')+(s&&!cust&&e.text[s.id]?'<button type="button" data-act="reset" data-id="'+esc(s.id)+'">Reset</button>':'')+'</div></form>';
+}
+function renderEdit(){
+ const e=ED();let out='';
+ [['m','Morning'],['n','Tonight']].forEach(([sec,nm])=>{
+  out+='<h2 class="eh">'+nm+'</h2>';
+  GROUPS[sec].forEach(g=>{
+   const list=allSteps(sec,g);
+   out+='<div class="eg"><h3>'+esc(g)+'</h3>'+list.map((x,i)=>{
+    const s=stepOf(x),on=!e.hide[x.id],cust=x.id.slice(0,2)==='c-',id=esc(x.id);
+    if(EDIT&&EDIT.id===x.id)return editForm(s,sec,g,cust);
+    return '<div class="er'+(on?'':' offr')+'"><button class="tg'+(on?' on':'')+'" data-act="toggle" data-id="'+id+'" role="switch" aria-checked="'+on+'" aria-label="'+esc(s.t)+'"><i></i></button><div class="et"><b>'+esc(s.t)+'</b><small>'+COND[x.when][0]+(s.tm?' \u00b7 '+s.tm+' s timer':'')+'</small></div><button class="ib" data-act="up" data-id="'+id+'"'+(i===0?' disabled':'')+' aria-label="Move up">'+IC.up+'</button><button class="ib" data-act="down" data-id="'+id+'"'+(i===list.length-1?' disabled':'')+' aria-label="Move down">'+IC.down+'</button><button class="ib" data-act="edit" data-id="'+id+'" aria-label="Edit">'+IC.edit+'</button></div>'}).join('')+
+    (EDIT&&EDIT.add===sec+'|'+g?editForm(null,sec,g,true):'<button class="addst" data-act="add" data-g="'+sec+'|'+esc(g)+'">+ Add a step</button>')+'</div>';
+  });
+ });
+ $('edlist').innerHTML=out;
+ const f=document.getElementById('ef-t');if(f&&EDIT&&EDIT.focus){EDIT.focus=0;f.focus()}
+}
+const findStep=id=>[...CAT,...ED().custom].find(x=>x.id===id);
+const histToday=()=>recHist(dkey(dayAt(0)));
+function bindEdit(){
+ const go=()=>{EDIT=null;tab('edit')};
+ $('goedit').onclick=go;$('goedit2').onclick=go;
+ $('eddone').onclick=()=>{EDIT=null;tab(PREV==='edit'?'today':PREV)};
+ $('skipb').onclick=()=>{const k=dkey(dayAt(off)),on=!isSkip(k);mut(()=>{S.skip=OBJ(S.skip);if(on)S.skip[k]=1;else delete S.skip[k]});renderToday()};
+ $('edlist').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,id=b.dataset.id,e=ED(),x=id?findStep(id):null;
+  if(act==='toggle'&&x)mut(()=>{if(e.hide[id])delete e.hide[id];else e.hide[id]=1;histToday()});
+  else if((act==='up'||act==='down')&&x){const key=x.sec+'|'+x.g,ids=allSteps(x.sec,x.g).map(y=>y.id),i=ids.indexOf(id),j=act==='up'?i-1:i+1;if(i<0||j<0||j>=ids.length)return;mut(()=>{[ids[i],ids[j]]=[ids[j],ids[i]];e.order[key]=ids})}
+  else if(act==='edit'&&x)EDIT={id,focus:1};
+  else if(act==='add')EDIT={add:b.dataset.g,focus:1};
+  else if(act==='cancel')EDIT=null;
+  else if(act==='del'&&x)mut(()=>{e.custom=e.custom.filter(y=>y.id!==id);delete e.hide[id];EDIT=null;histToday()});
+  else if(act==='reset'&&x)mut(()=>{delete e.text[id];EDIT=null});
+  else return;
+  renderEdit();
+ });
+ $('edlist').addEventListener('submit',ev=>{
+  ev.preventDefault();const f=ev.target,e=ED(),id=f.dataset.id,t=$('ef-t').value.trim().slice(0,80),d=$('ef-d').value.trim().slice(0,160),tm=tmOf($('ef-tm').value),w=$('ef-w')?$('ef-w').value:null;
+  if(!t)return;
+  if(id){const x=findStep(id);if(!x)return;
+   if(id.slice(0,2)==='c-')mut(()=>{const y=e.custom.find(z=>z.id===id);if(y){y.t=t;y.d=d;y.tm=tm;if(WHEN.includes(w))y.when=w}histToday()});
+   else mut(()=>{e.text[id]={t,d,tm}});
+  }else{const [sec,g]=String(f.dataset.g).split('|');if(!GROUPS[sec]||!GROUPS[sec].includes(g))return;
+   mut(()=>{e.custom.push({id:'c-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),sec,g,when:WHEN.includes(w)?w:'always',t,d,tm,at:Date.now()});histToday()})}
+  EDIT=null;renderEdit();
+ });
+}
+
 function start(){
  load();if(!S.hist||typeof S.hist!=='object'){S.hist={};Object.keys(S.checks).forEach(recHist);save()}
- bind();loadPics();tab('today');loadLive(false);
+ bind();bindEdit();loadPics();tab('today');loadLive(false);
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 }
 start();
