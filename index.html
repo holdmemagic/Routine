@@ -54,7 +54,26 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .prog{margin-top:14px;height:10px;border-radius:99px;background:var(--card2);overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--pink);border-radius:99px;transition:width .3s}
-.ptxt{font-size:13px;color:var(--mute);margin-top:6px}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px}
+.ptxt{font-size:13px;color:var(--mute)}
+.streak{font-size:13px;font-weight:800;color:var(--pink)}
+.tm{display:inline-flex;align-items:center;margin-top:8px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:13px;font-weight:800;color:var(--rose)}
+.tm.run{background:var(--pink);color:var(--deep);border-color:var(--pink)}
+.cal{margin-top:20px}
+.calh{display:flex;align-items:center;gap:10px}
+.calh h2{font-size:20px;flex:1;text-align:center}
+.calh button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;padding:0}
+.calh button:disabled{opacity:.35}
+.calh svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}
+.cg small{font-size:12px;color:var(--mute);font-weight:700}
+.cd{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:1px solid transparent;background:none;color:var(--ink);padding:0}
+.cd.part{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 22%,transparent)}
+.cd.full{background:var(--pink);color:var(--deep)}
+.cd.now{box-shadow:0 0 0 2px var(--ink)}
+.cd.fut{opacity:.4}
+.row label.lbtn,.lbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;margin:0}
+.seg button:disabled{opacity:.5}
 .look{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:800;color:var(--rose)}
 .look i,.sw{width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px var(--line);flex:none}
 </style>
@@ -70,7 +89,7 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 </div>
 <div class="chips" id="dchips"></div>
 <div class="prog"><i id="pbar"></i></div>
-<div class="ptxt" id="ptxt"></div>
+<div class="prow"><div class="ptxt" id="ptxt"></div><div class="streak" id="streak"></div></div>
 <div class="look"><i></i><span id="look"></span></div>
 </div>
 </div>
@@ -167,6 +186,11 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 </style>
 <section class="view" id="v-week">
 <div class="wk" id="wk"></div>
+<div class="cal card">
+<div class="calh"><button id="cprev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="cttl"></h2><button id="cnext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="cg" id="cg"></div>
+<p class="note" id="cnote"></p>
+</div>
 </section>
 
 <style>
@@ -196,6 +220,10 @@ header h1,.hsub,.sh h2,.sh small,.grp h3,#worknote{text-shadow:0 1px 10px var(--
 <label class="addb" for="bgfile">Add pictures</label><input class="vh" type="file" id="bgfile" accept="image/*" multiple>
 <div class="thumbs" id="thumbs"></div>
 <p class="note" id="bgnote">Save pictures you like to your phone, then add them here. They rotate one per day, and the colors match each picture.</p></div>
+<div class="row"><span class="lb">Backup</span>
+<div class="seg"><button id="bksave" disabled>Preparing…</button><label class="lbtn" for="bkfile">Restore from a backup</label><input class="vh" type="file" id="bkfile" accept="application/json,.json"></div>
+<p class="note" id="bknote"></p>
+<p class="note">A backup is one file with your checkmarks, history, settings and pictures. Keep it in Files or iCloud Drive.</p></div>
 <button class="ghost" id="clr">Clear today's checkmarks</button>
 </div>
 </section>
@@ -355,7 +383,7 @@ function applyTheme(d){
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.bg2;
 }
 
-const s=(id,t,d,tag)=>({id,t,d,tag});
+const s=(id,t,d,tag,tm)=>({id,t,d,tag,tm});
 
 function morning(w){
  const washed=isWash((w+6)%7);
@@ -365,14 +393,14 @@ function morning(w){
   s('m-dry','Blow-dry for lift','Crown up and forward with your fingers. Bangs toward the swept side.')
  ]:[
   s('m-ds','Dry shampoo at the roots','COLAB, 6–8 in away. Crown and part.'),
-  s('m-ds2','Wait 30–60 s, then massage in','Fingertips at the roots for volume.'),
+  s('m-ds2','Wait 30–60 s, then massage in','Fingertips at the roots for volume.',null,45),
   s('m-mist2','Mist only the dented spots','Skip if your hair held its shape overnight.'),
   s('m-prot2','Heat protectant','Lengths and bangs.'),
   s('m-dry2','Quick blow-dry','Just the misted spots and the crown, not a full dry.')
  ];
  const style=[
   s('m-iron','Flat iron, about 300–350°F','Bangs diagonal across one eye with straight, pointed tips. Crown and back layers flicked out and up.'),
-  s('m-cool','Let it cool completely','Touching warm hair flattens it.'),
+  s('m-cool','Let it cool completely','Touching warm hair flattens it.',null,60),
   s('m-tex','Texture spray at the roots and crown','Kristin Ess Dry Finish, a light mist.'),
   s('m-clay','Clay on the tips','Pea-sized Pacinos, warmed between fingertips. Pinch and twist into sharp pieces.'),
   s('m-clip',isWork(w)?'Clip the bangs to the side for work':'Button clips on the swept side',isWork(w)?'Keep your eyes clear for box cutters and ladders. Unclip after the shift.':'One or two black-and-white clips.')
@@ -396,7 +424,7 @@ function night(w){
  const hair=[];
  if(isDetox(w))hair.push(s('n-detox','Detox Water on the scalp','First, before shampoo. Follow the label.'));
  if(wash){
-  hair.push(s('n-sh','Shampoo, one lather','Purple brush in gentle circles for 30–60 s. Rinse.'));
+  hair.push(s('n-sh','Shampoo, one lather','Purple brush in gentle circles for 30–60 s. Rinse.',null,60));
   if(isTreat(w))hair.push(s('n-tr','Miracle In-Shower Treatment','Massage a small amount into your scalp until creamy. Rinse well.'));
   hair.push(s('n-co','Conditioner on mid-lengths and ends','Rinse, then clip your hair up while you wash your body.'));
  }else{
@@ -438,7 +466,7 @@ function renderToday(){
  $('dchips').innerHTML=ch.map((x,i)=>'<span class="chip'+(i===0?' on':'')+'">'+x+'</span>').join('');
  const m=morning(w),n=night(w);
  const now=new Date(),eve=off===0?now.getHours()>=14:false;
- const draw=(gs,pre)=>gs.map(g=>'<div class="grp"><h3>'+g[0]+'</h3>'+g[1].map(x=>{const id=pre+x.id;return '<button class="step'+(c[id]?' done':'')+'" data-id="'+id+'" aria-pressed="'+(!!c[id])+'"><span class="box"></span><span><span class="st">'+x.t+'</span>'+(x.tag?'<span class="tag">'+x.tag+'</span>':'')+'<span class="sd">'+x.d+'</span></span></button>'}).join('')+'</div>').join('');
+ const draw=(gs,pre)=>gs.map(g=>'<div class="grp"><h3>'+g[0]+'</h3>'+g[1].map(x=>{const id=pre+x.id;return '<button class="step'+(c[id]?' done':'')+'" data-id="'+id+'" aria-pressed="'+(!!c[id])+'"><span class="box"></span><span><span class="st">'+x.t+'</span>'+(x.tag?'<span class="tag">'+x.tag+'</span>':'')+'<span class="sd">'+x.d+'</span>'+(x.tm&&!c[id]&&off===0?'<span class="tm'+(TM&&TM.id===id?' run':'')+'" data-tm="'+x.tm+'" data-for="'+id+'">'+tmLabel(id,x.tm)+'</span>':'')+'</span></button>'}).join('')+'</div>').join('');
  const cnt=gs=>{const a=flat(gs);return [a.filter(x=>c[x.id]).length,a.length]};
  const secs=[['m','Morning',isWash((w+6)%7)?'after a wash night':'dry-shampoo morning',m],['n','Tonight',isWash(w)?(isTreat(w)?'wash and treatment':'wash night'):'body only',n]];
  if(eve)secs.reverse();
@@ -448,6 +476,7 @@ function renderToday(){
  const all=[...flat(m),...flat(n)],done=all.filter(x=>c[x.id]).length;
  $('pbar').style.width=(all.length?done/all.length*100:0)+'%';
  $('ptxt').textContent=done+' of '+all.length+' steps done';
+ const sk=streak();$('streak').textContent=sk?sk+'-day streak':'';
  $('worknote').innerHTML=S.set.work.length?'':'Set your work days in <button class="setlink" id="gowork">Settings</button> to add the work-day steps.';
 }
 
@@ -469,6 +498,8 @@ function renderWeek(){
  document.querySelectorAll('#s-bg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.set.bg||'themes')));
  const ci=BG.length?picIdx(dayAt(0)):-1;
  $('thumbs').innerHTML=BG.map((b,i)=>'<div class="th'+(i===ci&&usePics()?' cur':'')+'"><img alt="Background '+(i+1)+'" src="'+bgUrl(b)+'"><button data-del="'+b.id+'" aria-label="Remove picture '+(i+1)+'">\u00d7</button></div>').join('');
+ renderCal();
+ if(S.tab==='set'){clearTimeout(BKT);BKT=setTimeout(prepBackup,300)}
 }
 
 const P=[
@@ -565,12 +596,17 @@ function bind(){
   if(e.target.id==='gowork'){tab('set');return}
   const sh=e.target.closest('.sh');if(sh){const sc=sh.parentElement,k=dkey(dayAt(off))+sc.dataset.s;COL[k]=sc.classList.contains('closed');renderToday();return}
   if(e.target.closest('#rfb,#gob')){loadLive(true);return}
+  const tm=e.target.closest('.tm');if(tm){const id=tm.dataset.for;if(TM&&TM.id===id)stopTimer();else startTimer(id,+tm.dataset.tm);renderToday();return}
   const b=e.target.closest('.step');if(!b)return;
   const k=dkey(dayAt(off)),id=b.dataset.id,on=!(S.checks[k]&&S.checks[k][id]);
-  if(on)JUST=id;
-  mut(()=>{const c=S.checks[k]||(S.checks[k]={});if(on)c[id]=1;else delete c[id];const keys=Object.keys(S.checks).sort();while(keys.length>21)delete S.checks[keys.shift()]},'days/'+k);
+  if(TM&&TM.id===id)stopTimer();
+  setCheck(k,id,on);
   renderToday();
  });
+ $('cprev').onclick=()=>{CM--;renderCal()};$('cnext').onclick=()=>{if(CM<0)CM++;renderCal()};
+ $('cg').addEventListener('click',e=>{const b=e.target.closest('.cd');if(!b)return;off=Math.round((kDate(b.dataset.k)-dayAt(0))/864e5);tab('today')});
+ $('bksave').onclick=saveBackup;
+ $('bkfile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)restoreBackup(f)});
  $('wk').addEventListener('click',e=>{const b=e.target.closest('.wd');if(!b)return;off=+b.dataset.o;tab('today')});
  $('s-wash').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;mut(()=>{S.set.wash=v},'app/settings');renderWeek()});
  const tog=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=+b.dataset.w,on=!S.set[key].includes(w);mut(()=>{const a=S.set[key].filter(x=>x!==w);if(on)a.push(w);S.set[key]=a},'app/settings');renderWeek()});
@@ -578,7 +614,7 @@ function bind(){
  $('s-bg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;mut(()=>{S.set.bg=v},'app/settings');if(v==='photos'&&!BG.length)$('bgnote').textContent='Add some pictures first.';renderWeek();applyTheme(dayAt(0))});
  $('bgfile').addEventListener('change',e=>{addPics(e.target.files);e.target.value=''});
  $('thumbs').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const it=BG.find(x=>x.id===b.dataset.del);if(!it)return;if(!canPics()){$('bgnote').textContent=picWhy();return}BG=BG.filter(x=>x!==it);URL.revokeObjectURL(it.url);renderWeek();applyTheme(dayAt(0));try{await idbReq('readwrite',s=>s.delete(it.id))}catch(e){}});
- $('clr').onclick=()=>{const k=dkey(dayAt(0));mut(()=>{delete S.checks[k]},'days/'+k);$('clr').textContent='Cleared';setTimeout(()=>$('clr').textContent='Clear today\u2019s checkmarks',1500)};
+ $('clr').onclick=()=>{const k=dkey(dayAt(0));mut(()=>{delete S.checks[k];recHist(k)});$('clr').textContent='Cleared';setTimeout(()=>$('clr').textContent='Clear today\u2019s checkmarks',1500)};
  $('prods').addEventListener('click',e=>{const b=e.target.closest('button');const sg=b&&b.closest('.seg');if(!sg)return;const id=sg.dataset.p,v=b.dataset.v;mut(()=>{S.prod[id]=v},'app/settings');renderProd()});
  $('copy').onclick=async()=>{const t='Reorder list\n'+reorder().map(x=>'- '+x[1]).join('\n');try{await navigator.clipboard.writeText(t);$('copied').textContent=' Copied'}catch(e){$('copied').textContent=' Copy didn\u2019t work here. Select the list above instead.'}};
  $('q').addEventListener('input',renderFix);
@@ -681,8 +717,85 @@ function refresh(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;refresh();loadLive(false)});
 
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pad=n=>String(n).padStart(2,'0');
+const kDate=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10),12);
+const fmtDate=t=>{const d=new Date(t);return MO[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()};
+function recHist(k){
+ const w=kDate(k).getDay(),all=[...flat(morning(w)),...flat(night(w))],c=S.checks[k]||{},done=all.filter(x=>c[x.id]).length;
+ if(!S.hist||typeof S.hist!=='object')S.hist={};
+ if(done)S.hist[k]=[done,all.length];else delete S.hist[k];
+ const ks=Object.keys(S.hist).sort();while(ks.length>400)delete S.hist[ks.shift()];
+}
+function setCheck(k,id,on){
+ if(on)JUST=id;
+ mut(()=>{const c=S.checks[k]||(S.checks[k]={});if(on)c[id]=1;else delete c[id];const keys=Object.keys(S.checks).sort();while(keys.length>21)delete S.checks[keys.shift()];recHist(k)});
+}
+const dayOk=k=>{const x=(S.hist||{})[k];return Array.isArray(x)&&x[1]>0&&x[0]/x[1]>=.8};
+function streak(){let n=0,o=dayOk(dkey(dayAt(0)))?0:-1;while(dayOk(dkey(dayAt(o)))){n++;o--}return n}
+function bestStreak(){let best=0,run=0,prev=null;Object.keys(S.hist||{}).filter(dayOk).sort().forEach(k=>{const d=kDate(k);run=prev&&Math.round((d-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=d});return best}
+let CM=0;
+function renderCal(){
+ const now=new Date(),first=new Date(now.getFullYear(),now.getMonth()+CM,1,12),y=first.getFullYear(),m=first.getMonth(),n=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7,tk=dkey(dayAt(0));
+ $('cttl').textContent=MONTHS[m]+' '+y;
+ let out=['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(lead),full=0;
+ for(let d=1;d<=n;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),part=Array.isArray((S.hist||{})[k]),ok=dayOk(k);if(ok)full++;
+  out+='<button class="cd'+(ok?' full':part?' part':'')+(k===tk?' now':'')+(k>tk?' fut':'')+'" data-k="'+k+'" aria-label="'+MO[m]+' '+d+(ok?', done':part?', partly done':'')+'">'+d+'</button>'}
+ $('cg').innerHTML=out;
+ $('cnote').textContent=full+(full===1?' day':' days')+' done this month \u00b7 best streak '+bestStreak()+'. A day counts once 80% of its steps are ticked.';
+ $('cnext').disabled=CM>=0;
+}
+let TM=null;
+const fmtSec=x=>Math.floor(x/60)+':'+pad(x%60);
+const tmLabel=(id,sec)=>TM&&TM.id===id?fmtSec(Math.max(0,Math.ceil((TM.end-Date.now())/1000)))+' \u00b7 tap to stop':'Start '+sec+' s timer';
+function stopTimer(){if(!TM)return;clearInterval(TM.iv);try{TM.osc&&TM.osc.stop()}catch(e){}try{TM.ctx&&TM.ctx.close()}catch(e){}TM=null}
+function startTimer(id,sec){
+ stopTimer();
+ const t={id,end:Date.now()+sec*1000,k:dkey(dayAt(0))};
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){const ctx=new AC(),o=ctx.createOscillator(),g=ctx.createGain(),at=ctx.currentTime+sec;o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(0,ctx.currentTime);g.gain.setValueAtTime(.25,at);g.gain.setValueAtTime(0,at+.18);g.gain.setValueAtTime(.25,at+.32);g.gain.setValueAtTime(0,at+.5);o.connect(g);g.connect(ctx.destination);o.start();o.stop(at+.6);t.ctx=ctx;t.osc=o}}catch(e){}
+ t.iv=setInterval(()=>{
+  if(t.end-Date.now()<=0){clearInterval(t.iv);if(TM===t)TM=null;setTimeout(()=>{try{t.ctx&&t.ctx.close()}catch(e){}},1200);setCheck(t.k,id,true);if(S.tab==='today')renderToday();return}
+  const e=document.querySelector('.tm[data-for="'+id+'"]');if(e)e.textContent=tmLabel(id,sec);
+ },250);
+ TM=t;
+}
+let BK=null,BKT=0;
+const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const unb64=str=>{const s=atob(str),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
+function bkNote(m){$('bknote').textContent=m||(S.lastBackup?'Last backup: '+fmtDate(S.lastBackup)+'.':'No backup saved yet.');$('bksave').disabled=!BK;$('bksave').textContent=BK?'Save a backup':'Preparing\u2026'}
+async function prepBackup(){
+ try{const pics=IDB?await idbReq('readonly',s=>s.getAll()):[];
+  const data={app:'routine-backup',v:1,t:Date.now(),S:{set:S.set,prod:S.prod,checks:S.checks,hist:S.hist||{}},LIVE,pics:pics.filter(x=>x&&x.buf).map(x=>({id:x.id,pal:x.pal,t:x.t,b64:b64(x.buf)}))};
+  BK=new File([JSON.stringify(data)],'routine-backup-'+dkey(new Date())+'.json',{type:'application/json'});
+ }catch(e){BK=null}
+ bkNote();
+}
+async function saveBackup(){
+ if(!BK)return;const f=BK;
+ try{
+  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});
+  else if(navigator.standalone){bkNote('This phone can\u2019t save the file from here. Open the site in Safari and save the backup there.');return}
+  else{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+  mut(()=>{S.lastBackup=Date.now()});bkNote('Backup saved. Keep the file somewhere safe, like Files or iCloud Drive.');
+ }catch(e){bkNote(e&&e.name==='AbortError'?'Backup cancelled.':'Couldn\u2019t save the backup. Try again.')}
+}
+async function restoreBackup(file){
+ let d=null;try{d=JSON.parse(await file.text())}catch(e){}
+ if(!d||d.app!=='routine-backup'||!d.S||typeof d.S!=='object'){bkNote('That file isn\u2019t a routine backup.');return}
+ if(!window.confirm('Replace everything in this app with the backup from '+fmtDate(+d.t||Date.now())+'?'))return;
+ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},days=(a,def)=>Array.isArray(a)?a.filter(x=>Number.isInteger(x)&&x>=0&&x<=6):def,st=obj(d.S.set);
+ mut(()=>{S.set={wash:st.wash==='daily'?'daily':'eod',shave:days(st.shave,[1,4]),work:days(st.work,[]),bg:st.bg==='photos'?'photos':'themes'};S.prod=obj(d.S.prod);S.checks=obj(d.S.checks);S.hist=obj(d.S.hist);S.lastBackup=+d.t||Date.now()});
+ if(d.LIVE&&typeof d.LIVE==='object'){LIVE={days:obj(d.LIVE.days),fc:obj(d.LIVE.fc)};saveLive()}
+ if(IDB&&Array.isArray(d.pics)){
+  try{await idbReq('readwrite',s=>s.clear());for(const x of d.pics){if(x&&typeof x.b64==='string'&&x.pal&&typeof x.pal==='object')await idbReq('readwrite',s=>s.put({id:String(x.id),buf:unb64(x.b64),type:'image/jpeg',pal:x.pal,t:+x.t||Date.now()}))}}catch(e){}
+  BG.forEach(b=>URL.revokeObjectURL(b.url));await loadPics();
+ }
+ renderWeek();await prepBackup();bkNote('Backup restored.');
+}
+
 function start(){
- load();bind();loadPics();tab('today');loadLive(false);
+ load();if(!S.hist||typeof S.hist!=='object'){S.hist={};Object.keys(S.checks).forEach(recHist);save()}
+ bind();loadPics();tab('today');loadLive(false);
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 }
 start();
